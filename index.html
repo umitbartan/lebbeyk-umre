@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lebbeyk">
+<meta name="theme-color" content="#004F38">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon-precomposed" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.json">
+<title>Lebbeyk — Umre Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --koyu: #003824;
+  --orta: #004F38;
+  --yesil: #00684A;
+  --acik: #B7E4C7;
+  --vurgu: #D4AF37;
+  --altin-soft: #F5E6A8;
+  --altin-bg: #FFF8E7;
+  --bej: #F5F1E8;
+  --bg: #FAF7F0;
+  --kart: #FFFFFF;
+  --metin: #1A1A1A;
+  --soft: #6B6B6B;
+  --border: #E8E2D5;
+  --kirmizi: #C1121F;
+  --siyah: #0F0F0F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 10% 10%, rgba(212,175,55,0.06) 0%, transparent 40%),
+              radial-gradient(circle at 90% 90%, rgba(0,79,56,0.07) 0%, transparent 45%),
+              var(--bg);
+  min-height: 100vh;
+  color: var(--metin);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px;
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  -webkit-touch-callout: none;
+  overscroll-behavior: contain;
+}
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }
+.konteyner { max-width: 800px; margin: 0 auto; }
+
+/* ═══ BANNER ═══ */
+.banner {
+  background: linear-gradient(135deg, var(--koyu) 0%, var(--orta) 100%);
+  color: white;
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vurgu);
+  box-shadow: 0 6px 20px rgba(0,55,36,0.2);
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.banner-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.banner-marka { display: flex; align-items: center; gap: 12px; }
+.banner-ikon { font-size: 30px; }
+.banner-ad {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: white;
+}
+.banner-alt-title {
+  font-size: 11px;
+  color: var(--altin-soft);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-top: 1px;
+}
+.banner-tarih {
+  text-align: right;
+  font-size: 12px;
+  color: var(--altin-soft);
+  font-weight: 700;
+}
+.banner-tarih-buyuk { font-size: 14px; color: white; }
+.banner-telbiye {
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid var(--vurgu);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 14px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+.banner-telbiye-ar {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 18px;
+  color: var(--altin-soft);
+  text-align: right;
+  direction: rtl;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.banner-telbiye-tr {
+  font-size: 12px;
+  color: white;
+  opacity: 0.9;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ═══ İLERLEME KARTI ═══ */
+.ilerleme-kart {
+  background: var(--kart);
+  border: 1px solid var(--vurgu);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.ilerleme-baslik {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--orta);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ilerleme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ilerleme-stat {
+  background: var(--bej);
+  border-radius: 8px;
+  padding: 7px 4px;
+  text-align: center;
+}
+.ilerleme-stat-rakam {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--vurgu);
+  letter-spacing: -0.3px;
+  line-height: 1;
+}
+.ilerleme-stat-etiket {
+  font-size: 8px;
+  color: var(--soft);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.ilerleme-progress {
+  background: var(--bej);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ilerleme-progress-dolgu {
+  height: 100%;
+  background: linear-gradient(90deg, var(--vurgu) 0%, var(--altin-soft) 100%);
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+
+/* ═══ AÇILIR-KAPANIR BÖLÜMLER ═══ */
+.bolum {
+  background: var(--kart);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  transition: border-color 0.3s;
+}
+.bolum.acilir { padding: 0; }
+.bolum.acilir > .bolum-baslik {
+  padding: 16px 18px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 36px;
+}
+.bolum.acilir > .bolum-baslik::after {
+  content: '▼';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--orta);
+  font-size: 11px;
+  transition: transform 0.3s;
+}
+.bolum.acilir.acik > .bolum-baslik::after { transform: translateY(-50%) rotate(180deg); }
+.bolum.acilir > .bolum-icerik {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+.bolum.acilir.acik > .bolum-icerik {
+  max-height: 20000px;
+  padding: 0 18px 18px;
+}
+.bolum-baslik {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--orta);
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  background: var(--bej);
+  color: var(--orta);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.badge.altin { background: var(--altin-bg); color: var(--vurgu); border: 1px solid var(--vurgu); }
+.badge.kirmizi { background: #FFE6E6; color: var(--kirmizi); }
+
+/* ═══ İÇERİK BLOKLARI ═══ */
+.icerik h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--orta);
+  margin: 14px 0 8px;
+  letter-spacing: -0.2px;
+}
+.icerik h3:first-child { margin-top: 0; }
+.icerik h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--koyu);
+  margin: 12px 0 6px;
+  letter-spacing: -0.1px;
+}
+.icerik p { font-size: 13px; line-height: 1.65; color: var(--metin); margin-bottom: 10px; }
+.icerik ul, .icerik ol { padding-left: 18px; margin-bottom: 10px; }
+.icerik li { font-size: 13px; line-height: 1.6; color: var(--metin); margin-bottom: 5px; }
+.icerik strong { color: var(--koyu); font-weight: 700; }
+
+.bilgi-kutu {
+  background: var(--altin-bg);
+  border-left: 3px solid var(--vurgu);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--koyu);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.bilgi-kutu strong { color: var(--orta); }
+.uyari-kutu {
+  background: #FFE6E6;
+  border-left: 3px solid var(--kirmizi);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #861019;
+  line-height: 1.6;
+  margin: 10px 0;
+  font-weight: 600;
+}
+.sunnet-kutu {
+  background: #E8F5E9;
+  border-left: 3px solid var(--orta);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--koyu);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+/* ═══ CHECKLIST ═══ */
+.cl-liste { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.cl-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bej);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cl-item:hover { background: var(--altin-bg); }
+.cl-item.checked { background: #D7F4DC; opacity: 0.85; }
+.cl-item.checked .cl-metin { text-decoration: line-through; color: var(--soft); }
+.cl-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--orta);
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  font-size: 14px;
+  color: white;
+}
+.cl-item.checked .cl-box { background: var(--orta); }
+.cl-item.checked .cl-box::before { content: '✓'; }
+.cl-metin { font-size: 13px; color: var(--metin); flex: 1; line-height: 1.4; }
+
+/* ═══ DUA KARTLARI ═══ */
+.dua-blok {
+  background: var(--kart);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.dua-blok.acik { border-color: var(--vurgu); box-shadow: 0 4px 14px rgba(212,175,55,0.12); }
+.dua-blok-baslik {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 32px;
+}
+.dua-blok-baslik::after {
+  content: '▾';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--orta);
+  transition: transform 0.3s;
+}
+.dua-blok.acik .dua-blok-baslik::after { transform: translateY(-50%) rotate(180deg); }
+.dua-blok-ikon { font-size: 22px; }
+.dua-blok-ad { font-size: 14px; font-weight: 700; color: var(--orta); flex: 1; }
+.dua-blok-alt { font-size: 10px; color: var(--soft); margin-top: 1px; }
+.dua-blok-icerik {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  padding: 0 14px;
+}
+.dua-blok.acik .dua-blok-icerik { max-height: 2000px; padding: 0 14px 14px; }
+.dua-arapca {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 22px;
+  color: var(--koyu);
+  text-align: right;
+  direction: rtl;
+  line-height: 2;
+  padding: 12px 14px;
+  background: var(--altin-bg);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.dua-okunus {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--metin);
+  padding: 10px 12px;
+  background: var(--bej);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+.dua-anlam {
+  background: var(--altin-bg);
+  border-left: 3px solid var(--vurgu);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--koyu);
+  font-style: italic;
+  line-height: 1.65;
+}
+.dua-anlam strong { color: var(--orta); font-style: normal; font-weight: 700; }
+
+/* ═══ TAVAF / SA'Y SAYAÇLARI ═══ */
+.sayac-kart {
+  background: linear-gradient(135deg, var(--koyu) 0%, var(--orta) 100%);
+  color: white;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 12px 0;
+  text-align: center;
+  border: 2px solid var(--vurgu);
+  box-shadow: 0 6px 20px rgba(0,55,36,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.sayac-kart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.sayac-baslik {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--altin-soft);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+.sayac-rakam {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--vurgu);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin: 6px 0;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.sayac-alt {
+  font-size: 13px;
+  color: white;
+  opacity: 0.9;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.sayac-noktalar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.sayac-nokta {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
+  transition: all 0.3s;
+}
+.sayac-nokta.tamam {
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+  color: var(--koyu);
+}
+.sayac-butonlar {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.sayac-btn {
+  flex: 1;
+  background: var(--vurgu);
+  color: var(--koyu);
+  border: none;
+  padding: 11px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.sayac-btn:hover { background: var(--altin-soft); }
+.sayac-btn:active { transform: scale(0.95); }
+.sayac-btn.eksi {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  flex: 0 0 50px;
+}
+.sayac-btn.sifirla {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  flex: 0 0 50px;
+  font-size: 16px;
+}
+.sayac-tamamlandi {
+  background: var(--vurgu);
+  color: var(--koyu);
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══ ADIM ADIM REHBER (Tavaf, Sa'y) ═══ */
+.adim {
+  background: var(--kart);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--vurgu);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.adim-baslik {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.adim-no {
+  background: var(--vurgu);
+  color: var(--koyu);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.adim-ad {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--orta);
+  letter-spacing: -0.2px;
+}
+.adim-aciklama {
+  font-size: 13px;
+  color: var(--metin);
+  line-height: 1.6;
+  padding-left: 36px;
+}
+.adim-aciklama strong { color: var(--koyu); }
+.adim-dua {
+  margin-top: 8px;
+  margin-left: 36px;
+  padding: 8px 10px;
+  background: var(--altin-bg);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--koyu);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* ═══ GÜN GÜN PROGRAM ═══ */
+.gun-kart {
+  background: var(--kart);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.gun-kart.aktif { border-color: var(--vurgu); box-shadow: 0 4px 14px rgba(212,175,55,0.15); }
+.gun-kart.tamamlandi { background: #E8F5E9; border-color: var(--orta); }
+.gun-baslik {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.gun-no {
+  background: var(--orta);
+  color: white;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.gun-kart.tamamlandi .gun-no { background: var(--vurgu); color: var(--koyu); }
+.gun-ad {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--koyu);
+  flex: 1;
+  letter-spacing: -0.2px;
+}
+.gun-konum {
+  font-size: 10px;
+  background: var(--bej);
+  color: var(--orta);
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.gun-konum.mekke { background: var(--altin-bg); color: var(--vurgu); }
+.gun-konum.medine { background: #E8F5E9; color: var(--orta); }
+.gun-konum.yol { background: #E3F2FD; color: #0d47a1; }
+
+/* ═══ AKSİYON BUTONLARI ═══ */
+.aksiyon-satir {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.aksiyon-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bej);
+  color: var(--koyu);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.aksiyon-btn:hover { background: var(--altin-bg); border-color: var(--vurgu); }
+.aksiyon-btn.bir { background: var(--orta); color: white; border-color: var(--orta); }
+.aksiyon-btn.bir:hover { background: var(--koyu); }
+.aksiyon-btn.kirmizi { background: transparent; color: var(--kirmizi); border-color: var(--kirmizi); }
+
+/* ═══ TOAST ═══ */
+.toast {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--koyu);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+  max-width: 90%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+.toast.goster { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.basari { background: var(--orta); }
+.toast.hata { background: var(--kirmizi); }
+.toast-ikon { font-size: 18px; }
+
+/* ═══ TEXTAREA (Hatıra) ═══ */
+.hatira-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bej);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--metin);
+  resize: vertical;
+  min-height: 60px;
+  font-style: italic;
+}
+.hatira-input:focus { outline: none; border-color: var(--vurgu); background: var(--altin-bg); }
+.hatira-input::placeholder { color: var(--soft); }
+.hatira-liste { margin-top: 12px; }
+.hatira-kart {
+  background: var(--altin-bg);
+  border-left: 3px solid var(--vurgu);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--koyu);
+  position: relative;
+}
+.hatira-tarih {
+  font-size: 10px;
+  color: var(--soft);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.hatira-metin { font-style: italic; line-height: 1.55; }
+.hatira-sil {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--kirmizi);
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.hatira-sil:hover { opacity: 1; }
+
+/* ═══ Çocuk Modu ═══ */
+.cocuk-kart {
+  background: linear-gradient(135deg, #FFE6F2 0%, #FFC1E3 100%);
+  border: 2px solid #FF85C5;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.cocuk-kart h4 { color: #C2185B; }
+.cocuk-kart p, .cocuk-kart li { color: #4A1F38; }
+.cocuk-rozet {
+  display: inline-block;
+  background: white;
+  border: 2px solid #FF85C5;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 4px;
+  text-align: center;
+  min-width: 80px;
+}
+.cocuk-rozet.kazanildi { background: #FFD700; border-color: #FFA500; }
+.cocuk-rozet-ikon { font-size: 28px; }
+.cocuk-rozet-ad { font-size: 10px; font-weight: 700; color: #4A1F38; margin-top: 4px; }
+
+/* ═══ TABLO ═══ */
+.lebbeyk-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.lebbeyk-tablo th {
+  background: var(--orta);
+  color: white;
+  padding: 8px;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.lebbeyk-tablo td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--metin);
+  vertical-align: top;
+}
+.lebbeyk-tablo tr:nth-child(even) { background: var(--bej); }
+
+/* ═══ YEDEK ═══ */
+.yedek-bolum {
+  background: var(--bej);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 14px; padding-top: max(14px, env(safe-area-inset-top)); }
+  .banner-ad { font-size: 20px; }
+  .banner-telbiye-ar { font-size: 16px; }
+  .bolum-baslik { font-size: 14px; }
+  .sayac-rakam { font-size: 52px; }
+  .dua-arapca { font-size: 18px; line-height: 1.8; }
+  .ilerleme-grid { grid-template-columns: repeat(2, 1fr); }
+  .gun-ad { font-size: 13px; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   YENİ TASARIM KATMANI — Daha şık ve rafine
+   ═══════════════════════════════════════════════════════════ */
+
+/* Renk paleti rafinasyonu */
+:root {
+  --koyu: #003A28;
+  --orta: #00604B;
+  --yesil: #008264;
+  --vurgu: #C9A227;
+  --altin-soft: #F0DC9C;
+  --altin-bg: #FFF6DC;
+  --bej: #F5F0E2;
+  --bg: #FBF8F1;
+  --kart: #FFFFFF;
+  --metin: #1A1A1A;
+  --soft: #6B6B6B;
+  --border: #E8E1CF;
+  --kirmizi: #B91C1C;
+  --siyah: #0F0F0F;
+
+  /* Vakit renkleri */
+  --imsak: #6A4C93;
+  --gunes: #F39C12;
+  --ogle: #F1C40F;
+  --ikindi: #E67E22;
+  --aksam: #E74C3C;
+  --yatsi: #3D348B;
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201,162,39,0.07) 0%, transparent 35%),
+    radial-gradient(circle at 88% 92%, rgba(0,96,75,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255,246,220,0.4) 0%, transparent 70%),
+    var(--bg);
+}
+
+/* ═══ BANNER YENİLEME ═══ */
+.banner {
+  background: linear-gradient(135deg, #003A28 0%, #00604B 60%, #007A5C 100%);
+  border-radius: 22px;
+  padding: 20px 22px;
+  border: 1px solid rgba(201,162,39,0.5);
+  box-shadow: 0 12px 32px rgba(0,58,40,0.25), 0 2px 6px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(201,162,39,0.18) 0%, transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.banner::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(240,220,156,0.10) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.banner-ad {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #FFFFFF;
+  line-height: 1;
+}
+.banner-alt-title {
+  font-size: 11px;
+  color: var(--altin-soft);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.banner-ikon { font-size: 34px; }
+.banner-tarih { text-align: right; font-size: 11px; color: var(--altin-soft); }
+.banner-tarih-buyuk { font-size: 13px; color: white; font-weight: 600; margin-bottom: 2px; }
+
+.banner-telbiye {
+  background: rgba(0,0,0,0.30);
+  border-left: 3px solid var(--vurgu);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 16px;
+  margin-top: 16px;
+  backdrop-filter: blur(2px);
+}
+.banner-telbiye-ar {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 20px;
+  color: var(--altin-soft);
+  text-align: right;
+  direction: rtl;
+  line-height: 1.85;
+  margin-bottom: 8px;
+  letter-spacing: 0;
+}
+.banner-telbiye-tr {
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+  font-style: italic;
+  line-height: 1.55;
+  letter-spacing: 0.2px;
+}
+
+/* ═══ NAMAZ VAKİTLERİ KARTI ═══ */
+.nv-kart {
+  background: linear-gradient(180deg, #003A28 0%, #00604B 100%);
+  border-radius: 20px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,58,40,0.22);
+  border: 1px solid rgba(201,162,39,0.4);
+}
+.nv-kart::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.nv-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.nv-sehir-secici {
+  background: rgba(0,0,0,0.30);
+  border: 1px solid rgba(201,162,39,0.4);
+  color: var(--altin-soft);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.nv-sehir-secici:hover { background: rgba(0,0,0,0.45); border-color: var(--vurgu); }
+.nv-tarih-bolum {
+  text-align: right;
+  font-size: 10px;
+  color: var(--altin-soft);
+  font-weight: 600;
+}
+.nv-tarih-bolum-buyuk { font-size: 12px; color: white; }
+
+.nv-aktif-bolum {
+  background: rgba(0,0,0,0.25);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(201,162,39,0.25);
+}
+.nv-aktif-etiket {
+  font-size: 9px;
+  color: var(--altin-soft);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.nv-aktif-ad {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--vurgu);
+  margin-top: 4px;
+  letter-spacing: -0.4px;
+  font-family: 'Amiri', Georgia, serif;
+}
+.nv-geri-sayim {
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+  margin: 4px 0 2px;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.nv-sonraki {
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+}
+
+.nv-vakit-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.nv-vakit {
+  background: rgba(0,0,0,0.22);
+  border-radius: 12px;
+  padding: 10px 4px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+.nv-vakit.aktif {
+  background: var(--vurgu);
+  border-color: var(--altin-soft);
+  box-shadow: 0 4px 14px rgba(201,162,39,0.4);
+  position: relative;
+  animation: vakitParlak 2s ease-in-out infinite;
+}
+@keyframes vakitParlak {
+  0%, 100% { box-shadow: 0 4px 14px rgba(201,162,39,0.4); }
+  50% { box-shadow: 0 6px 22px rgba(201,162,39,0.7); }
+}
+.nv-vakit.aktif .nv-vakit-ad { color: var(--koyu); font-weight: 800; }
+.nv-vakit.aktif .nv-vakit-saat { color: var(--koyu); }
+.nv-vakit.gecti { opacity: 0.42; }
+.nv-vakit-ikon { font-size: 14px; margin-bottom: 2px; }
+.nv-vakit-ad {
+  font-size: 9px;
+  color: var(--altin-soft);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.nv-vakit-saat {
+  font-size: 13px;
+  color: white;
+  font-weight: 700;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.nv-yukleniyor {
+  text-align: center;
+  padding: 30px 12px;
+  font-size: 13px;
+  color: var(--altin-soft);
+  font-style: italic;
+}
+
+.nv-sehir-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,58,40,0.88);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.nv-sehir-modal.acik { display: flex; }
+.nv-sehir-icerik {
+  background: var(--kart);
+  border: 2px solid var(--vurgu);
+  border-radius: 20px;
+  padding: 22px 20px;
+  max-width: 380px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.nv-sehir-baslik {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--koyu);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+.nv-sehir-alt {
+  font-size: 11px;
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+.nv-sehir-grup-baslik {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--vurgu);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin: 14px 0 6px;
+}
+.nv-sehir-grup-baslik:first-of-type { margin-top: 6px; }
+.nv-sehir-secenek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--bej);
+  border: 1px solid var(--border);
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--koyu);
+  text-align: left;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.nv-sehir-secenek:hover {
+  background: var(--altin-bg);
+  border-color: var(--vurgu);
+  transform: translateX(2px);
+}
+.nv-sehir-secenek.aktif {
+  background: var(--altin-bg);
+  border-color: var(--vurgu);
+  font-weight: 800;
+}
+.nv-sehir-secenek .ulke {
+  font-size: 10px;
+  color: var(--soft);
+  font-weight: 600;
+}
+.nv-ozel-sehir {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.nv-ozel-sehir input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--bej);
+}
+.nv-ozel-sehir input:focus { outline: none; border-color: var(--vurgu); background: var(--altin-bg); }
+.nv-ozel-btn {
+  background: var(--orta);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ═══ İLERLEME KARTI YENİLEME ═══ */
+.ilerleme-kart {
+  background: var(--kart);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  margin-bottom: 14px;
+}
+.ilerleme-baslik {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--vurgu);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ilerleme-grid { gap: 8px; }
+.ilerleme-stat {
+  background: linear-gradient(135deg, var(--bej) 0%, var(--altin-bg) 100%);
+  border-radius: 12px;
+  padding: 10px 6px;
+  border: 1px solid rgba(201,162,39,0.15);
+}
+.ilerleme-stat-rakam {
+  font-size: 22px;
+  color: var(--orta);
+  font-weight: 800;
+}
+.ilerleme-stat-etiket {
+  font-size: 8px;
+  color: var(--soft);
+  letter-spacing: 0.5px;
+}
+.ilerleme-progress { height: 8px; }
+.ilerleme-progress-dolgu {
+  background: linear-gradient(90deg, var(--orta) 0%, var(--vurgu) 100%);
+}
+
+/* ═══ BÖLÜM KARTLARI YENİLEME ═══ */
+.bolum {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  transition: all 0.3s;
+}
+.bolum:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+.bolum.acilir.acik {
+  border-color: rgba(201,162,39,0.4);
+  box-shadow: 0 6px 20px rgba(201,162,39,0.08);
+}
+.bolum.acilir > .bolum-baslik {
+  padding: 18px 20px;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+.bolum.acilir > .bolum-baslik::after {
+  font-size: 10px;
+  color: var(--vurgu);
+  background: var(--altin-bg);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 14px;
+  transition: all 0.3s;
+}
+.bolum.acilir.acik > .bolum-baslik::after {
+  background: var(--vurgu);
+  color: white;
+  transform: translateY(-50%) rotate(180deg);
+}
+.bolum.acilir.acik > .bolum-icerik { padding: 0 20px 22px; }
+.badge {
+  background: var(--altin-bg);
+  color: var(--vurgu);
+  border: 1px solid rgba(201,162,39,0.4);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.badge.altin {
+  background: linear-gradient(135deg, var(--vurgu) 0%, #B8941F 100%);
+  color: white;
+  border-color: var(--vurgu);
+}
+
+/* Sayaç kartlarına refine */
+.sayac-kart {
+  background: linear-gradient(135deg, var(--koyu) 0%, var(--orta) 50%, var(--yesil) 100%);
+  border-radius: 22px;
+  box-shadow: 0 10px 32px rgba(0,58,40,0.25);
+}
+
+/* Dua blokları */
+.dua-blok {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.dua-blok:hover { border-color: rgba(201,162,39,0.35); }
+.dua-blok.acik {
+  border-color: var(--vurgu);
+  box-shadow: 0 6px 20px rgba(201,162,39,0.12);
+}
+.dua-arapca {
+  background: linear-gradient(135deg, var(--altin-bg) 0%, #FFFBEC 100%);
+  font-size: 24px;
+  line-height: 2.1;
+}
+
+/* Yedek bölüm */
+.yedek-bolum {
+  background: linear-gradient(135deg, var(--bej) 0%, #EFE9D6 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(201,162,39,0.2);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .banner { padding: 18px 18px; border-radius: 18px; }
+  .banner-ad { font-size: 26px; }
+  .banner-telbiye-ar { font-size: 17px; line-height: 1.8; }
+  .nv-kart { padding: 16px 14px; }
+  .nv-aktif-ad { font-size: 18px; }
+  .nv-geri-sayim { font-size: 26px; }
+  .nv-vakit-saat { font-size: 11px; }
+  .nv-vakit-ad { font-size: 8px; }
+  .nv-vakit { padding: 8px 2px; border-radius: 10px; }
+  .hizli-nav-btn { padding: 7px 12px; font-size: 11px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="konteyner">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-ust">
+      <div class="banner-marka">
+        <div class="banner-ikon">🕋</div>
+        <div>
+          <div class="banner-ad">Lebbeyk</div>
+          <div class="banner-alt-title">Umre Rehberi · Yolda Sana</div>
+        </div>
+      </div>
+      <div class="banner-tarih">
+        <div class="banner-tarih-buyuk" id="banner-tarih">—</div>
+        <div id="banner-hicri">—</div>
+      </div>
+    </div>
+    <div class="banner-telbiye">
+      <div class="banner-telbiye-ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ ، لَا شَرِيكَ لَكَ</div>
+      <div class="banner-telbiye-tr">Buyur Allah'ım buyur! Buyur, Senin hiçbir ortağın yoktur. Hamd da, nimet de Senindir; mülk de Senin. Senin hiçbir ortağın yoktur.</div>
+    </div>
+  </div>
+
+  
+  <!-- NAMAZ VAKİTLERİ KARTI -->
+  <div class="nv-kart" id="nv-kart">
+    <div class="nv-yukleniyor" id="nv-yukleniyor">⏳ Namaz vakitleri yükleniyor…</div>
+    <div id="nv-icerik" style="display:none;">
+      <div class="nv-ust">
+        <button class="nv-sehir-secici" onclick="nvSehirModalAc()">📍 <span id="nv-sehir-ad">Mekke</span> <span style="opacity:0.7;font-size:10px;">▾</span></button>
+        <div class="nv-tarih-bolum">
+          <div class="nv-tarih-bolum-buyuk" id="nv-tarih-tr">—</div>
+          <div id="nv-tarih-hicri">—</div>
+        </div>
+      </div>
+      <div class="nv-aktif-bolum">
+        <div class="nv-aktif-etiket" id="nv-aktif-etiket">Sıradaki Vakit</div>
+        <div class="nv-aktif-ad" id="nv-aktif-ad">—</div>
+        <div class="nv-geri-sayim" id="nv-geri-sayim">—:—:—</div>
+        <div class="nv-sonraki" id="nv-sonraki">—</div>
+      </div>
+      <div class="nv-vakit-grid" id="nv-vakit-grid"></div>
+    </div>
+  </div>
+
+  <!-- Şehir seçim modal -->
+  <div class="nv-sehir-modal" id="nv-sehir-modal" onclick="if(event.target.id==='nv-sehir-modal') nvSehirModalKapat()">
+    <div class="nv-sehir-icerik">
+      <div class="nv-sehir-baslik">📍 Şehir Seç</div>
+      <div class="nv-sehir-alt">Namaz vakitleri seçilen şehre göre hesaplanır</div>
+      <div class="nv-sehir-grup-baslik">🕋 Kutsal Topraklar</div>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Mecca','Saudi Arabia',4)"><span>Mekke</span><span class="ulke">Suudi Arabistan · Umm Al-Qura</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Medina','Saudi Arabia',4)"><span>Medine</span><span class="ulke">Suudi Arabistan · Umm Al-Qura</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Jeddah','Saudi Arabia',4)"><span>Cidde</span><span class="ulke">Suudi Arabistan · Umm Al-Qura</span></button>
+      <div class="nv-sehir-grup-baslik">🇹🇷 Türkiye</div>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Istanbul','Turkey',13)"><span>İstanbul</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Ankara','Turkey',13)"><span>Ankara</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Izmir','Turkey',13)"><span>İzmir</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Bursa','Turkey',13)"><span>Bursa</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Antalya','Turkey',13)"><span>Antalya</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <button class="nv-sehir-secenek" onclick="nvSehirSec('Konya','Turkey',13)"><span>Konya</span><span class="ulke">Türkiye · Diyanet</span></button>
+      <div class="nv-sehir-grup-baslik">✏️ Kendi Şehrini Yaz</div>
+      <div class="nv-ozel-sehir">
+        <input type="text" id="nv-ozel-input" placeholder="Örn: Eskişehir, Adana, Trabzon…">
+        <button class="nv-ozel-btn" onclick="nvOzelSehir()">Seç</button>
+      </div>
+      <div style="margin-top:14px; text-align:center;">
+        <button class="nv-sehir-secenek" style="background:transparent; color:var(--soft); justify-content:center;" onclick="nvSehirModalKapat()">Vazgeç</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- İLERLEME KARTI -->
+  <div class="ilerleme-kart">
+    <div class="ilerleme-baslik">📿 İBADET ÖZETIM</div>
+    <div class="ilerleme-grid">
+      <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="il-umre">0</div><div class="ilerleme-stat-etiket">Umre</div></div>
+      <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="il-tavaf">0</div><div class="ilerleme-stat-etiket">Tavaf</div></div>
+      <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="il-say">0</div><div class="ilerleme-stat-etiket">Sa'y</div></div>
+      <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="il-ravza">0</div><div class="ilerleme-stat-etiket">Ravza</div></div>
+    </div>
+    <div class="ilerleme-progress"><div class="ilerleme-progress-dolgu" id="il-progress" style="width:0%"></div></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 1: HAZIRLIK -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-hazirlik">
+    <div class="bolum-baslik" onclick="bolumToggle('b-hazirlik')">🧳 Yolculuk Hazırlığı <span class="badge">Önce bunlar</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>📋 Belgeler ve Sağlık</h3>
+      <div class="cl-liste">
+        <div class="cl-item" data-cl="bel-pasaport"><div class="cl-box"></div><div class="cl-metin">Pasaport (en az 6 ay geçerli) — 3 kişi için kontrol et</div></div>
+        <div class="cl-item" data-cl="bel-vize"><div class="cl-box"></div><div class="cl-metin">Umre vizesi (Diyanet üzerinden alınır) — Diyanet'le başvuru</div></div>
+        <div class="cl-item" data-cl="bel-asi-meningitis"><div class="cl-box"></div><div class="cl-metin">Meningitis aşısı (zorunlu, en az 10 gün önce yaptır)</div></div>
+        <div class="cl-item" data-cl="bel-asi-saglik"><div class="cl-box"></div><div class="cl-metin">Çocuk için kızamık, polio güncel mi kontrol et</div></div>
+        <div class="cl-item" data-cl="bel-saglik"><div class="cl-box"></div><div class="cl-metin">Sağlık raporu ve kronik ilaç reçeteleri (varsa)</div></div>
+        <div class="cl-item" data-cl="bel-bilet"><div class="cl-box"></div><div class="cl-metin">Uçak biletleri (Diyanet'le ortak, çıktı al)</div></div>
+        <div class="cl-item" data-cl="bel-rezervasyon"><div class="cl-box"></div><div class="cl-metin">Otel rezervasyon belgesi (Mekke + Medine)</div></div>
+        <div class="cl-item" data-cl="bel-sigorta"><div class="cl-box"></div><div class="cl-metin">Seyahat sağlık sigortası (Diyanet genelde içerir)</div></div>
+        <div class="cl-item" data-cl="bel-iletisim"><div class="cl-box"></div><div class="cl-metin">Konsolosluk telefon numaraları yazılı (T.C. Cidde Başkonsolosluğu)</div></div>
+      </div>
+
+      <h3>👕 İhram ve Kıyafet</h3>
+      <h4>Erkek için:</h4>
+      <ul>
+        <li><strong>İzar</strong> (alttan sarılan beyaz havlu/kumaş) — 2 takım yedek</li>
+        <li><strong>Ridâ</strong> (omuza alınan beyaz havlu) — 2 takım yedek</li>
+        <li><strong>İhram kemeri</strong> (cüzdan/telefon tutmak için)</li>
+        <li><strong>Terlik veya sandalet</strong> (üst kısmı kapalı olmayan, ayak parmakları görünmeli)</li>
+        <li>İhram dışı normal kıyafetler (otel, ziyaretler için)</li>
+      </ul>
+      <h4>Kadın için:</h4>
+      <ul>
+        <li>Bol, sade, koyu renk uzun elbiseler (3-4 takım)</li>
+        <li>Beyaz başörtü (ihram sırasında — yüz açık kalmalı)</li>
+        <li>Pantolon altı için bol şalvar/etek</li>
+        <li>Rahat ayakkabı veya sandalet</li>
+        <li>Çorap (mescidde rahat etmek için)</li>
+      </ul>
+      <div class="bilgi-kutu"><strong>Önemli:</strong> Kadınlar ihram sırasında özel "ihram elbisesi" giymez — bol, kapalı, sade kıyafetiyle ihrama girer. Yüz açık olmalı, eldiven giyilmez.</div>
+
+      <h3>💼 Yanına Alacakların</h3>
+      <div class="cl-liste">
+        <div class="cl-item" data-cl="es-secade"><div class="cl-box"></div><div class="cl-metin">Seccâde (Mescid-i Haram halı ama serin yerlerde işe yarar)</div></div>
+        <div class="cl-item" data-cl="es-tesbih"><div class="cl-box"></div><div class="cl-metin">Tesbih (zikir için)</div></div>
+        <div class="cl-item" data-cl="es-kuran"><div class="cl-box"></div><div class="cl-metin">Küçük Kur'an-ı Kerim ve mealli dua kitabı</div></div>
+        <div class="cl-item" data-cl="es-abdest"><div class="cl-box"></div><div class="cl-metin">Abdest takımı (mest, ibrik gerekirse)</div></div>
+        <div class="cl-item" data-cl="es-misvak"><div class="cl-box"></div><div class="cl-metin">Misvak (sünnet — alkollü diş macunu yerine)</div></div>
+        <div class="cl-item" data-cl="es-koku"><div class="cl-box"></div><div class="cl-metin">Kokusuz sabun, şampuan (ihramda kokulu yasak)</div></div>
+        <div class="cl-item" data-cl="es-gunes"><div class="cl-box"></div><div class="cl-metin">Güneş gözlüğü, şapka (kadın için, ihram dışında)</div></div>
+        <div class="cl-item" data-cl="es-su"><div class="cl-box"></div><div class="cl-metin">Termos/matara (Zemzem doldurmak için)</div></div>
+        <div class="cl-item" data-cl="es-elektronik"><div class="cl-box"></div><div class="cl-metin">Telefon, şarjör, evrensel adaptör (SA tipi G)</div></div>
+        <div class="cl-item" data-cl="es-powerbank"><div class="cl-box"></div><div class="cl-metin">Powerbank (uzun mescid saatlerinde)</div></div>
+        <div class="cl-item" data-cl="es-cep-cuzdan"><div class="cl-box"></div><div class="cl-metin">Bel çantası/cüzdan (ihram cebi olmaz)</div></div>
+        <div class="cl-item" data-cl="es-takvim"><div class="cl-box"></div><div class="cl-metin">Bu uygulamayı ana ekrana ekle (offline çalışır)</div></div>
+      </div>
+
+      <h3>💊 İlaç ve Sağlık Kiti</h3>
+      <ul>
+        <li>Ağrı kesici (parol, ibuprofen)</li>
+        <li>Soğuk algınlığı, boğaz ilaçları (klima sebebiyle sık olur)</li>
+        <li>Mide ilacı (su/yemek değişikliği)</li>
+        <li>Yara bandı, antiseptik krem</li>
+        <li>Kronik ilaçlar (rapor + reçeteyle bagaja)</li>
+        <li>Çocuk ateş düşürücü, şurup, tuzlu su damlası</li>
+        <li>Vitamin (C, çinko — bağışıklık için)</li>
+      </ul>
+
+      <h3>💰 Para ve Ödeme</h3>
+      <p>Suudi Arabistan para birimi: <strong>Suudi Riyali (SAR)</strong>. 1 SAR ≈ 10-12 TL (kur değişken).</p>
+      <ul>
+        <li>Yanında nakit bulundur (yemek, küçük alışveriş için)</li>
+        <li>Vize/Mastercard çalışır (otel, market)</li>
+        <li>Zemzem ve özel hediyelik yer ayır (5-10 kg bagaj fazladan)</li>
+        <li>Türkiye'den döviz al, oradan TL çevirmek pahalı</li>
+      </ul>
+
+      <h3>📱 İletişim</h3>
+      <ul>
+        <li><strong>SIM kart:</strong> Cidde havalimanında STC, Mobily, Zain alabilirsin (15-50 SAR paketler)</li>
+        <li><strong>Wi-Fi:</strong> Otelde ücretsiz, Mescid-i Haram ve Nebevî'de mevcut</li>
+        <li><strong>Türk Telekom/Vodafone/Türkcell:</strong> Roaming pahalı, yurt dışı paketi yapsana</li>
+        <li>WhatsApp, video görüşme rahat çalışır</li>
+      </ul>
+
+      <h3>🤲 Öğrenmen Gerekenler (Yolculuk öncesi)</h3>
+      <ul>
+        <li><strong>Telbiye</strong>'yi ezberle (banner'da Arapça-okunuş-anlam mevcut)</li>
+        <li><strong>Niyet</strong> cümlesini ezberle: "Allah'ım, umre yapmaya niyet ettim. Bunu benden kabul eyle ve kolaylaştır."</li>
+        <li>Tavaf ve Sa'y bölümlerini bu uygulamadan oku — adım adım rehber var</li>
+        <li>Ravza'da okunacak duâ ve selâmlamaları öğren (Medine bölümünde)</li>
+        <li>Eşinle birlikte rolleri konuş (kalabalıkta birbirinizi kaybetmemek için buluşma noktası)</li>
+      </ul>
+
+      <div class="bilgi-kutu"><strong>🌍 Çocukla seyahat ipucu:</strong> 4 yaşındaki çocuğun için sağlam, hafif bir <strong>puset</strong> al. Mescid-i Haram ve Nebevî'de puset için ayrı park alanları var, tavafta puset kullanılabilir (üst kat puset için daha rahattır).</div>
+
+      <h3>📅 Son Hafta Hatırlatmaları</h3>
+      <div class="cl-liste">
+        <div class="cl-item" data-cl="son-saclar"><div class="cl-box"></div><div class="cl-metin">Saç-tırnak kes (ihram sırasında yasak)</div></div>
+        <div class="cl-item" data-cl="son-helal"><div class="cl-box"></div><div class="cl-metin">Helâlleş, alacaklı kaldıysan ödet, dargın varsa barıştın</div></div>
+        <div class="cl-item" data-cl="son-vasiyet"><div class="cl-box"></div><div class="cl-metin">Vasiyetini yenile, borçlarını sıraya al</div></div>
+        <div class="cl-item" data-cl="son-niyet"><div class="cl-box"></div><div class="cl-metin">Kim için duâ edeceğini listele (Hatıra bölümüne kaydet)</div></div>
+        <div class="cl-item" data-cl="son-sadaka"><div class="cl-box"></div><div class="cl-metin">Sadaka ver (yola çıkmadan, hayır vesilesiyle)</div></div>
+        <div class="cl-item" data-cl="son-tovbe"><div class="cl-box"></div><div class="cl-metin">2 rekat tövbe namazı, geçmiş için samimi istiğfar</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 2: UMRE BİLGİ REHBERİ -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-bilgi">
+    <div class="bolum-baslik" onclick="bolumToggle('b-bilgi')">📖 Umre Nedir? <span class="badge">Bilgi rehberi</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>Umre Nedir?</h3>
+      <p>Umre, ihrama girip Kâbe'yi tavaf etmek, Safa ile Merve arasında sa'y yapmak ve saçları tıraş etmek/kısaltmaktan ibaret olan, hac dışı zamanlarda yapılabilen sünnet bir ibadettir.</p>
+      <p>Hac mevsimi dışında her zaman yapılabilir. Resul-i Ekrem (s.a.v.) şöyle buyurmuştur: <em>"İki umre, aralarındaki günahların kefâretidir."</em> (Buhârî)</p>
+
+      <h3>🟢 Umrenin Farzları (2)</h3>
+      <ol>
+        <li><strong>İhrama girmek</strong> — Belirli yerlerden (mîkât) niyet edip telbiye getirerek ihrama girmek.</li>
+        <li><strong>Tavaf</strong> — Kâbe'nin etrafını 7 kez dolaşmak (tavaf-ı umre).</li>
+      </ol>
+
+      <h3>🟡 Umrenin Vacipleri (2)</h3>
+      <ol>
+        <li><strong>Sa'y</strong> — Safa ve Merve arasında 7 kez gidip gelmek.</li>
+        <li><strong>Halk/Taksir</strong> — Saçların tamamen tıraş edilmesi (halk) veya kısaltılması (taksir, en az parmak ucu kadar).</li>
+      </ol>
+
+      <h3>🔵 Umrenin Sünnetleri ve Müstehapları</h3>
+      <ul>
+        <li>İhrama girmeden gusül abdesti almak</li>
+        <li>İhram öncesi 2 rekat ihram namazı kılmak</li>
+        <li>Telbiyeyi yüksek sesle tekrar tekrar söylemek (kadın için sessiz)</li>
+        <li>Mekke'ye gece veya gündüz (sabah) girmek</li>
+        <li>Tavafta erkekler için ilk 3 şavtta <strong>remel</strong> (omuzları sallayarak hızlı yürüme)</li>
+        <li>İlk 3 şavtta erkekler için <strong>ıztıbâ</strong> (ridânın sağ omuzunu açık bırakmak)</li>
+        <li>Hacer-i Esved'i selâmlamak (öpmek veya elini sürmek)</li>
+        <li>Tavaf sonrası Makâm-ı İbrâhîm'in arkasında 2 rekat namaz</li>
+        <li>Zemzem suyu içmek (ayakta, kıbleye dönük, üç nefeste)</li>
+        <li>Sa'y öncesi tekrar Hacer-i Esved'i selâmlamak</li>
+      </ul>
+
+      <h3>⛔ İhram Yasakları</h3>
+      <div class="uyari-kutu"><strong>Aşağıdakiler ihramda iken yasaktır. İhlâl edilirse fidye/kefâret gerekir:</strong></div>
+      <ul>
+        <li>Karı-koca ilişkisi ve buna götüren her şey</li>
+        <li>Kavga, küfür, günah söz (refes, füsuk, cidâl)</li>
+        <li>Saç-tırnak kesmek, vücut kıllarını koparmak</li>
+        <li>Koku sürmek (parfüm, kokulu sabun)</li>
+        <li>Erkek için dikişli giysi giymek (gömlek, pantolon, çorap, ayakkabı)</li>
+        <li>Erkek için başı örtmek (şapka, sarık, peçe)</li>
+        <li>Kadın için yüzü örtmek (eldiven, peçe)</li>
+        <li>Av hayvanı öldürmek veya rahatsız etmek</li>
+        <li>Mîkât bölgesinde yeşil bitki/ağaç koparmak</li>
+      </ul>
+
+      <h3>📍 Mîkât Nedir?</h3>
+      <p>Mekke'ye dışarıdan gelenler için ihrama girilmesi zorunlu olan sınırlar. Türkiye'den umreye gidenler için:</p>
+      <ul>
+        <li><strong>Cidde uçuşu</strong> — Uçakta mîkât hizasına gelmeden ihrama gir (kaptan/Diyanet rehberi bildirir, yaklaşık Cidde'ye 1 saat kala)</li>
+        <li><strong>Medine'den sonra Mekke'ye</strong> — Zû'l-Huleyfe (Bi'r Ali) mîkâtında ihrama gir</li>
+      </ul>
+      <div class="bilgi-kutu">Mîkâtı ihramsız geçmek <strong>fidye gerektirir</strong>. Bu yüzden Diyanet rehberi uyarısını dikkatle dinle.</div>
+
+      <h3>🛑 Sık Yapılan Hatalar</h3>
+      <div class="uyari-kutu">
+        <strong>Bunlardan kaçın:</strong>
+        <ul style="margin-top:6px; padding-left:18px;">
+          <li>Hacer-i Esved'e zorla yaklaşmak — itip kakmak (sünnet değil, kalabalıkta sünnet selâm uzaktan da olur)</li>
+          <li>Tavafta cep telefonu, kamera ile sürekli çekim yapmak</li>
+          <li>Kâbe'nin örtüsünü tutmak/öpmek (bid'attir, sünnette yer almaz)</li>
+          <li>Peygamber'in kabrini ya da makamlarını tutmak/öpmek (yasaklanmıştır)</li>
+          <li>Kabir duvarlarına yapışmak veya yüksek sesle duâ etmek</li>
+          <li>Tavafta dünya işi konuşmak (sohbet, alışveriş)</li>
+          <li>Mescidde su israfı, yer kapma, başkasını rahatsız etme</li>
+          <li>Hediyelik aşırılığı — ihram sırasında alışverişle vakit harcamak</li>
+        </ul>
+      </div>
+
+      <h3>⏰ Misafir Namazı (Seferî)</h3>
+      <p>Yolcu olduğun için 4 rekatlı farz namazları (Öğle, İkindi, Yatsı) <strong>2 rekat olarak kısaltabilirsin</strong> (kasr). Bu Hanefî mezhebine göre zorunluluktur; Şâfiî'de muhayyersin.</p>
+      <p>Mekke ve Medine'de 15 günden az kalırsan seferî sayılırsın. Diyanet umre programı bu yüzden genelde 10 günlüktür.</p>
+
+      <h3>🤔 Çok Sorulan Sorular</h3>
+      <h4>Adet/lohusa olan kadın umre yapabilir mi?</h4>
+      <p>Mîkât'tan ihrama girilir (niyet ve telbiye söylenir), ama temizlenmeden tavaf yapılamaz. Sa'y ve halk da tavafsız geçerli olmaz. Kadın temizlenince tavafı yapar. Adet birkaç günlük programa sığmıyorsa Diyanet rehberinizle konuşun.</p>
+      <h4>Çocukla umre olur mu?</h4>
+      <p>Olur ve sevap kazandırır. Mümeyyiz olmayan (idrak çağına ermemiş, 7 yaş altı) çocuğa veli niyet eder ve telbiye söyletir. Çocuğa pratik anlatma kısımları "Minik İhram" bölümünde detaylı.</p>
+      <h4>Tavafta kabuksuz Hacer-i Esved'e dokunamadım, ne yaparım?</h4>
+      <p>Uzaktan elinle sağ tarafa selam ver: "Bismillâhi Allâhuekber" de. Sağ elini Hacer-i Esved'in olduğu tarafa doğru kaldır. Bu sünneti yerine getirmiş olursun — itip kakmaya gerek yok.</p>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 3: 10-12 GÜNLÜK PROGRAM -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-program">
+    <div class="bolum-baslik" onclick="bolumToggle('b-program')">🗓️ Gün Gün Program <span class="badge">10 günlük tipik plan</span></div>
+    <div class="bolum-icerik icerik">
+
+      <div class="bilgi-kutu"><strong>Not:</strong> Diyanet umre programları 10 gün civarındadır. Genelde 4 gün Medine + 5-6 gün Mekke şeklindedir. Kendi programının saatleri Diyanet rehberinden gelir; bu plan sana bir referans olur. Her günü tıklayıp tamamladığında işaretle.</div>
+
+      <div class="gun-kart" data-cl="gun-1">
+        <div class="gun-baslik"><div class="gun-no">1</div><div class="gun-ad">İstanbul → Cidde Uçuşu</div><div class="gun-konum yol">YOL</div></div>
+        <ul>
+          <li>Sabah erken havalimanına git, check-in</li>
+          <li>Uçakta yolculuk duâsı oku</li>
+          <li>Uçakta dinlen — Mîkât yaklaşırken bilgilendirileceksin (eğer Mekke'ye doğrudan iniş varsa)</li>
+          <li><strong>Diyanet programı önce Medine'ye gidiyorsa</strong> ihrama HEN giriş yok — Medine ziyareti ihramsız</li>
+          <li>Cidde havalimanında pasaport, taşımacılık (Diyanet otobüsü)</li>
+          <li>Medine'ye varış, otele yerleş</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-1')" id="btn-gun-1">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-2">
+        <div class="gun-baslik"><div class="gun-no">2</div><div class="gun-ad">Medine — İlk Tanışma</div><div class="gun-konum medine">MEDİNE</div></div>
+        <ul>
+          <li>Sabah namazı için Mescid-i Nebevî'ye git (ezandan 30 dk önce)</li>
+          <li>Ravza-i Mutahhara ziyareti — yeşil halı bölgesinde namaz, duâ</li>
+          <li>Hz. Peygamber, Hz. Ebû Bekir, Hz. Ömer kabirlerine selâm</li>
+          <li>Cuma günü olabilir — erken git, ön safa otur</li>
+          <li>Akşam yine mescide vakit namazları için</li>
+          <li>Çocuk yorgun olabilir — otelde dinlenme arası ver</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-2')" id="btn-gun-2">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-3">
+        <div class="gun-baslik"><div class="gun-no">3</div><div class="gun-ad">Medine — Çevre Ziyaret</div><div class="gun-konum medine">MEDİNE</div></div>
+        <ul>
+          <li>Sabah namazı sonrası Mescid-i Nebevî'de Kur'an okuma</li>
+          <li>Diyanet rehberi ile Uhud Şehitliği ziyareti</li>
+          <li>Kuba Mescidi (ilk mescid) — 2 rekat namaz (umre sevabı kadar)</li>
+          <li>Kıbleteyn Mescidi (kıble değişiklik mescidi)</li>
+          <li>Yedi Mescidler bölgesi (Hendek Savaşı'na bakan)</li>
+          <li>Akşam Mescid-i Nebevî'de ibadet</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-3')" id="btn-gun-3">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-4">
+        <div class="gun-baslik"><div class="gun-no">4</div><div class="gun-ad">Medine — Manevi Yoğunluk</div><div class="gun-konum medine">MEDİNE</div></div>
+        <ul>
+          <li>Mescid-i Nebevî'de bol vakit, Cennetü'l-Bakî ziyareti</li>
+          <li>Ravza için tekrar dene — sırada beklemekten çekinme</li>
+          <li>Salavat-ı şerife çoklukla (1000+ hedefi)</li>
+          <li>Yatsı sonrası Medine veda hazırlığı</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-4')" id="btn-gun-4">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-5">
+        <div class="gun-baslik"><div class="gun-no">5</div><div class="gun-ad">Medine → Mekke (Mîkât'ta ihram)</div><div class="gun-konum yol">YOL</div></div>
+        <ul>
+          <li>Sabah otelde gusül abdesti al, ihram giysisini hazırla</li>
+          <li>Sade tıraş, tırnak kes (ihrama girmeden son)</li>
+          <li>Otelde 2 rekat ihram namazı (sünnet)</li>
+          <li>Otobüs <strong>Bi'r Ali (Zû'l-Huleyfe)</strong> mîkâtına götürür</li>
+          <li>Burada ihrama gir, niyet et, telbiye getir</li>
+          <li>Mekke'ye doğru yolda telbiyeyi tekrar tekrar oku</li>
+          <li>Akşam Mekke'ye varış, otele yerleş, dinlen</li>
+          <li>İhramda kal — umrenin tavafına gece gidebilirsin</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-5')" id="btn-gun-5">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-6">
+        <div class="gun-baslik"><div class="gun-no">6</div><div class="gun-ad">Mekke — İlk Umre 🕋</div><div class="gun-konum mekke">MEKKE</div></div>
+        <ul>
+          <li>Mescid-i Haram'a Bâbüssselâm'dan gir (sünnet)</li>
+          <li>Kâbe'yi gördüğünde duâ et (özel kabul vaktidir)</li>
+          <li><strong>Tavaf-ı umre</strong>: 7 şavt (rehbere bak)</li>
+          <li>Makâm-ı İbrâhîm'in arkasında <strong>tavaf namazı</strong> (2 rekat)</li>
+          <li>Mültezem'de duâ (mümkünse), Zemzem suyu iç</li>
+          <li><strong>Sa'y</strong>: Safa → Merve arası 7 şavt</li>
+          <li><strong>Halk/Taksir</strong>: saçları tıraş et/kısalt — umre tamamlandı, ihramdan çık</li>
+          <li>2 rekat şükür namazı, otele dön, dinlen</li>
+          <li>Akşam vakit namazları için tekrar Mescid-i Haram'a</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn bir" onclick="umreTamamlandi(); gunTamamla('gun-6')" id="btn-gun-6">İlk Umre Tamamlandı 🎉</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-7">
+        <div class="gun-baslik"><div class="gun-no">7</div><div class="gun-ad">Mekke — Çevre Ziyaret</div><div class="gun-konum mekke">MEKKE</div></div>
+        <ul>
+          <li>Cebel-i Nur (Hira Mağarası — ilk vahyin indiği yer)</li>
+          <li>Cebel-i Sevr (Hicret mağarası)</li>
+          <li>Cennetü'l-Muallâ (Hz. Hatice annemiz mezarlığı)</li>
+          <li>Mescid-i Cin, Mescid-i Âişe (Tan'îm)</li>
+          <li>Akşam yine Mescid-i Haram, tavaf-ı nâfile</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-7')" id="btn-gun-7">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-8">
+        <div class="gun-baslik"><div class="gun-no">8</div><div class="gun-ad">Mekke — İkinci Umre (isteğe bağlı)</div><div class="gun-konum mekke">MEKKE</div></div>
+        <ul>
+          <li>Tan'îm Mescidi (Mescid-i Âişe) — buradan tekrar ihrama gir</li>
+          <li>İkinci umre niyetiyle Mescid-i Haram'a dön</li>
+          <li>Tavaf + Sa'y + Halk/Taksir → ikinci umre tamamlandı</li>
+          <li>Bu sefer farklı bir niyetle (vefat eden yakın için bedel umre vb.)</li>
+        </ul>
+        <div class="bilgi-kutu">İkinci umre <strong>isteğe bağlıdır</strong>, ama 10 günlük programda bu yapılırsa "her gün 1 umre" gibi yoğun bir yolculuk olur. Çocuk yorulabilir — sınırını gözet.</div>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn bir" onclick="umreTamamlandi(); gunTamamla('gun-8')" id="btn-gun-8">2. Umre Tamamlandı</button>
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-8')">Bu gün geçildi (umre yapmadan)</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-9">
+        <div class="gun-baslik"><div class="gun-no">9</div><div class="gun-ad">Mekke — Hatim ve Tavaf-ı Veda</div><div class="gun-konum mekke">MEKKE</div></div>
+        <ul>
+          <li>Sabah Mescid-i Haram'da bol vakit</li>
+          <li>Eğer hatim niyetin varsa bu gün tamamla</li>
+          <li>Akşam <strong>Tavaf-ı Veda</strong> (vedalaşma tavafı) — sünnet, ihramsız 7 şavt</li>
+          <li>Kâbe'ye son kez bak, duâ et, vedalaş</li>
+          <li>Hediyelik alışveriş (eğer henüz alınmadıysa)</li>
+          <li>Akşam erken yat — sabah uçuş</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn" onclick="gunTamamla('gun-9')" id="btn-gun-9">Tamamlandı işaretle</button>
+        </div>
+      </div>
+
+      <div class="gun-kart" data-cl="gun-10">
+        <div class="gun-baslik"><div class="gun-no">10</div><div class="gun-ad">Cidde → İstanbul Dönüş</div><div class="gun-konum yol">YOL</div></div>
+        <ul>
+          <li>Otelden ayrıl, bagajı topla</li>
+          <li>Cidde havalimanı, check-in</li>
+          <li>Uçakta yolculuk duâsı + şükür</li>
+          <li>İstanbul'a varış — ailene merhabalaşma</li>
+          <li>Eve geldiğinde 2 rekat <strong>şükür namazı</strong></li>
+          <li>Komşulara hediyelik ver, hayır duâlarıyla karşıla</li>
+        </ul>
+        <div class="aksiyon-satir">
+          <button class="aksiyon-btn bir" onclick="gunTamamla('gun-10')" id="btn-gun-10">Eve döndük ✓</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">🏆 Ekstra Günler (11-12)</h3>
+      <p>Eğer programın 12 günse, fazladan günleri Mekke veya Medine'de dağıtabilirsin. Tipik 12 günlük plan:</p>
+      <ul>
+        <li>+1 gün Medine: Cennetü'l-Bakî, mescid ibadet yoğunluğu</li>
+        <li>+1 gün Mekke: Ek umre veya hatim tamamlama</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 4: MEKKE REHBERİ — Tavaf, Sa'y, Mescid-i Haram -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-mekke">
+    <div class="bolum-baslik" onclick="bolumToggle('b-mekke')">🕋 Mekke Rehberi <span class="badge altin">Tavaf · Sa'y · Mescid-i Haram</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>🕌 Mescid-i Haram</h3>
+      <p>Mescid-i Haram, içinde Kâbe'nin bulunduğu dünyanın en kutsal mescididir. <strong>Bir kişinin burada kıldığı 1 rekat namaz, başka mescidde 100.000 rekat sevabındadır</strong> (hadis-i şerif).</p>
+      <h4>Ana Kapılar (öğrenmen iyi olur):</h4>
+      <ul>
+        <li><strong>Bâbüssselâm</strong> (1 nolu kapı) — sünnete uygun giriş kapısı, Hacer-i Esved'e yakın</li>
+        <li><strong>Bâbül-Melik Abdülaziz</strong> (King Abdul Aziz Gate, ana giriş) — büyük kapı, kolay bulunur</li>
+        <li><strong>Bâbül-Umre</strong> (62-64 nolu) — Tan'îm yönü, ikinci umre için</li>
+        <li><strong>Bâbül-Fetih</strong> (45 nolu) — Sa'y alanına yakın</li>
+      </ul>
+      <div class="bilgi-kutu"><strong>Pratik tüyo:</strong> Otelinden çıkmadan hangi kapıdan girdiğini not et (foto çek). Buluşma noktası: <strong>Zemzem dağıtım alanı</strong> veya <strong>Bâbüssselâm</strong> — kalabalıkta birbirinizi kaybetmemek için.</div>
+
+      <h3>📍 Kutsal Noktalar</h3>
+      <h4>1. Kâbe</h4>
+      <p>Allah'ın evi (Beytullah). Hz. İbrahim ve oğlu Hz. İsmail tarafından inşa edilmiştir. Üzerindeki siyah örtüye <strong>Kisve</strong> denir, her yıl yenilenir.</p>
+      <h4>2. Hacer-i Esved</h4>
+      <p>Kâbe'nin Doğu köşesinde, yaklaşık 1.5 m yükseklikte gümüş çerçeveli siyah taş. Cennetten indirilmiş, başlangıçta beyazken insanların günahlarıyla kararmıştır.</p>
+      <p><strong>Selâmlama:</strong> Mümkünse öp veya elinle dokun. Kalabalıkta uzaktan elinle işaret et + "Bismillâhi Allâhuekber" de.</p>
+      <div class="uyari-kutu">İtip kakma, başkasını incitme YASAK. Sünnet uzaktan da yerine gelir.</div>
+      <h4>3. Hatim</h4>
+      <p>Kâbe'nin Kuzeyinde yarım daire şeklinde duvarın iç tarafı. Aslında Kâbe'nin parçasıdır. Burada namaz kılmak Kâbe içinde namaz kılmaya denktir.</p>
+      <h4>4. Multezem</h4>
+      <p>Hacer-i Esved ile Kâbe kapısı arasındaki yaklaşık 2 metrelik bölüm. Duâların makbul olduğu yerdir — mümkünse yapışıp duâ et.</p>
+      <h4>5. Makâm-ı İbrâhîm</h4>
+      <p>Hz. İbrahim'in Kâbe'yi inşa ederken üstünde durduğu taş, cam fanus içinde. Tavaf sonrası <strong>2 rekat tavaf namazı</strong> burada arkasında kılınır.</p>
+      <h4>6. Hicr-i İsmail</h4>
+      <p>Kâbe'nin Hatim ile çevrilmiş Kuzey kısmı. Burada namaz Kâbe içinde namaz gibidir. Mümkünse 2 rekat kılmaya çalış.</p>
+      <h4>7. Zemzem Kuyusu</h4>
+      <p>Hz. İsmail'in ayağıyla çıkardığı su. Tavaf sonrası ayakta, kıbleye dönük, üç nefeste içilir. <strong>Niyet ederek</strong> iç: "Allah'ım! Şifa, ilim, bereket niyetiyle bunu içiyorum."</p>
+
+      <!-- ═════ TAVAF ADIM ADIM ═════ -->
+      <h3>🚶 Tavaf — Adım Adım</h3>
+      <p>Tavaf = Kâbe'nin etrafını Hacer-i Esved hizasından başlayarak <strong>7 kez</strong> dolaşmaktır. Her tur "şavt" denir.</p>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">1</div><div class="adim-ad">Hazırlık</div></div>
+        <div class="adim-aciklama">
+          <strong>Abdest</strong> al — tavaf abdestsiz olmaz. <strong>Erkek:</strong> ıztıbâ yap (ridânın sağ omuzu açık, ucu sol omuza atılır). <strong>Niyet:</strong> "Allah'ım, Beytullah'a tavafımı yapmaya niyet ettim. Bunu benden kabul eyle ve kolaylaştır."
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">2</div><div class="adim-ad">Hacer-i Esved Hizasına Gel</div></div>
+        <div class="adim-aciklama">
+          Kâbe'yi sol tarafına alacak şekilde Hacer-i Esved hizasında dur. Sağ tarafını Kâbe'ye dön, Hacer-i Esved'i selâmla:
+        </div>
+        <div class="adim-dua">"Bismillâhi Allâhuekber, lâ ilâhe illallâh." <em>(Allah'ın adıyla, Allah en büyüktür, Allah'tan başka ilâh yoktur.)</em></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">3</div><div class="adim-ad">Tavafa Başla</div></div>
+        <div class="adim-aciklama">
+          Sol omuz Kâbe'ye dönük şekilde <strong>sağa doğru</strong> yürümeye başla. <strong>Erkekler için ilk 3 şavtta remel</strong> (omuzları sallayarak hızlı yürüme) sünnettir; kalabalıkta yapılamıyorsa zarar yok.
+        </div>
+        <div class="adim-dua">Bu sırada şu duâlardan birini oku: <strong>"Sübhânallâhi velhamdülillâhi velâ ilâhe illallâhü vallâhüekber, velâ havle velâ kuvvete illâ billâh."</strong></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">4</div><div class="adim-ad">Rükn-i Yemânî'ye Gel</div></div>
+        <div class="adim-aciklama">
+          Kâbe'nin Güneybatı köşesi olan Rükn-i Yemânî'ye geldiğinde, mümkünse <strong>sağ elini sür</strong> (öpmek yok). Selâmlamak şart değil ama sünnet. Sonra şu duâyı oku:
+        </div>
+        <div class="adim-dua">"Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr." <em>(Bakara 201)</em></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">5</div><div class="adim-ad">Hacer-i Esved Köşesine Dön</div></div>
+        <div class="adim-aciklama">
+          Rükn-i Yemânî'den sonra yine Hacer-i Esved hizasına geldiğinde tekrar selâmla: <strong>"Bismillâhi Allâhuekber."</strong> Bu, 1 şavtın tamamlanmasıdır.
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">6</div><div class="adim-ad">7 Şavt Tamamla</div></div>
+        <div class="adim-aciklama">
+          Adım 3'ten 5'e kadar olan akışı <strong>7 kez tekrarla</strong>. Her şavtın başında ve sonunda Hacer-i Esved'i selâmla. Tavaf sayacımızı kullanmak istersen "İbadet Takibi" bölümündeki sayaca her şavtta dokun.
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">7</div><div class="adim-ad">Tavaf Namazı</div></div>
+        <div class="adim-aciklama">
+          7 şavt sonunda Makâm-ı İbrâhîm'in arkasında <strong>2 rekat tavaf namazı</strong> kıl (vacip). Yer bulamazsan Mescid-i Haram'da herhangi bir yerde de olabilir. <strong>1. rekatta Kâfirûn, 2. rekatta İhlâs okumak sünnet.</strong>
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">8</div><div class="adim-ad">Multezem ve Zemzem</div></div>
+        <div class="adim-aciklama">
+          Mümkünse <strong>Multezem</strong>'e yapış ve duâ et (Hacer-i Esved ile Kâbe kapısı arası). Sonra <strong>Zemzem suyu</strong> iç — ayakta, kıbleye dönük, üç nefeste, şifa ve duâ niyetiyle.
+        </div>
+        <div class="adim-dua">Zemzem niyeti: <strong>"Allâhümme innî es'elüke ilmen nâfian ve rızkan vâsian ve şifâen min külli dâin."</strong> <em>(Allah'ım! Senden faydalı ilim, bol rızık ve her dertten şifa isterim.)</em></div>
+      </div>
+
+      <!-- ═════ SA'Y ADIM ADIM ═════ -->
+      <h3>🚶 Sa'y — Adım Adım</h3>
+      <p>Sa'y = Safa ile Merve tepecikleri arasında <strong>7 gidiş-geliş</strong> yapmak. Hz. Hâcer annemizin oğlu İsmail için su ararken yaptığı koşuyu hatırlamak.</p>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">1</div><div class="adim-ad">Safa Tepesine Çık</div></div>
+        <div class="adim-aciklama">
+          Tavaf sonrası <strong>Safa</strong> kapısından sa'y alanına çık. Safa tepesine geldiğinde Kâbe'ye dön, ellerini kaldır, tekbir getir ve duâ et:
+        </div>
+        <div class="adim-dua">"Allâhuekber, lâ ilâhe illallâh vahdehû lâ şerîke leh, lehül-mülkü ve lehül-hamdü ve hüve alâ külli şey'in kadîr."</div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">2</div><div class="adim-ad">Merve'ye Doğru Yürü</div></div>
+        <div class="adim-aciklama">
+          Safa'dan Merve'ye doğru yürü. Yeşil ışıklı bölge (yaklaşık 50 metre) — bu bölgede <strong>erkekler için hervele</strong> (hızlıca yürüme/koşuya yakın). Kadınlar normal yürür. Yol boyunca duâ et, zikret.
+        </div>
+        <div class="adim-dua">"Rabbiğfir verham ve a'fü ve tekerrem ve tecâvez ammâ ta'lemü, inneke ente'l-eazzü'l-ekram."</div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">3</div><div class="adim-ad">Merve'ye Var</div></div>
+        <div class="adim-aciklama">
+          Merve tepesine vardığında yine Kâbe'ye dön, ellerini kaldır, tekbir ve duâ et (Adım 1'deki gibi). Bu, <strong>1. şavtın</strong> tamamlanmasıdır.
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">4</div><div class="adim-ad">Merve → Safa = 2. Şavt</div></div>
+        <div class="adim-aciklama">
+          Şimdi Merve'den Safa'ya doğru geri yürü. Yine yeşil bölgede erkekler hervele yapar. Safa'ya vardığında tekrar tekbir ve duâ.
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">5</div><div class="adim-ad">7 Şavt Tamamla</div></div>
+        <div class="adim-aciklama">
+          Toplam <strong>7 şavt</strong>: Tek sayılar (1, 3, 5, 7) Safa'dan Merve'ye, çift sayılar (2, 4, 6) Merve'den Safa'ya. <strong>7. şavt Merve'de biter</strong>.
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">6</div><div class="adim-ad">Halk/Taksir</div></div>
+        <div class="adim-aciklama">
+          Sa'y sonrası saç tıraşı zamanı. <strong>Erkek:</strong> Saçların tamamen tıraşı (halk) veya kısaltılması (taksir, en az parmak ucu kadar). <strong>Kadın:</strong> Saçından en az parmak ucu boyu kısaltma (halk yok). Bu adımı tamamladığında <strong>umre bitti, ihramdan çıktın.</strong>
+        </div>
+        <div class="sunnet-kutu"><strong>Erkek için tercih:</strong> Tamamen tıraş (halk) daha sevaplı. Mescid civarındaki berberlerde olabilir.</div>
+      </div>
+
+      <h3>🌟 Mekke'de Ziyaret Edilen Yerler</h3>
+      <table class="lebbeyk-tablo">
+        <tr><th>Yer</th><th>Önemi</th></tr>
+        <tr><td><strong>Cebel-i Nur</strong></td><td>İlk vahyin indiği Hira Mağarası. Tırmanış 30-45 dk. Çocukla zor olabilir.</td></tr>
+        <tr><td><strong>Cebel-i Sevr</strong></td><td>Hicret sırasında Hz. Peygamber ve Hz. Ebû Bekir'in saklandığı mağara.</td></tr>
+        <tr><td><strong>Cennetü'l-Muallâ</strong></td><td>Hz. Hatice annemiz ve diğer sahabe kabirleri. Edeple ziyaret.</td></tr>
+        <tr><td><strong>Mescid-i Cin</strong></td><td>Cinlerin Hz. Peygamber'i dinleyip iman ettiği yer (Cin Sûresi).</td></tr>
+        <tr><td><strong>Mescid-i Âişe (Tan'îm)</strong></td><td>İkinci umre için ihrama girilen mîkât yeri.</td></tr>
+        <tr><td><strong>Mescid-i Bî'a (Akabe)</strong></td><td>Birinci ve ikinci Akabe biatlarının yapıldığı yer.</td></tr>
+      </table>
+
+      <div class="bilgi-kutu"><strong>🌍 Çocukla pratik:</strong> Çocuğun Hira tırmanışına dayanamaz. Cennetü'l-Muallâ ve Mescid-i Cin daha rahat. Hira'ya bir gün eşinle gidip diğer gün otelde çocukla kal — sırayla.</div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 5: MEDİNE REHBERİ -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-medine">
+    <div class="bolum-baslik" onclick="bolumToggle('b-medine')">🕌 Medine Rehberi <span class="badge altin">Mescid-i Nebevî · Ravza</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>🕌 Mescid-i Nebevî</h3>
+      <p>Hz. Peygamber'in (s.a.v.) kendi eliyle yaptırdığı ikinci mescid. <strong>Burada kılınan 1 namaz, başka yerde 1000 namaza denktir</strong> (hadis-i şerif).</p>
+
+      <h4>Önemli Kapılar:</h4>
+      <ul>
+        <li><strong>Bâbüssselâm</strong> (1 nolu) — Sünnete uygun giriş kapısı. Ravza'ya yakın.</li>
+        <li><strong>Bâbül-Bakî</strong> — Bâkî mezarlığına çıkış</li>
+        <li><strong>Bâbü Cibrîl</strong> — Doğu kapısı, kabir tarafı</li>
+        <li><strong>Bâbü'r-Rahme</strong> (24 nolu) — Geniş giriş</li>
+        <li><strong>Bâbü'n-Nisâ</strong> (25 nolu) — Kadın girişlerinden biri</li>
+      </ul>
+      <div class="bilgi-kutu"><strong>Pratik tüyo:</strong> Kadın bölümü (yan tarafta, perde ile ayrılmış) ile erkek bölümü ayrıdır. Buluşma noktası kararlaştırın — <strong>Bâbüssselâm dışında</strong> tipik buluşma noktasıdır.</div>
+
+      <h3>🌷 Ravza-i Mutahhara</h3>
+      <p>Hz. Peygamber'in kabri ile minberi arasındaki kısım. <strong>"Beytim ile minberim arası, cennet bahçelerinden bir bahçedir"</strong> buyurmuştur (Buhârî, Müslim).</p>
+      <p><strong>Yeşil halı ile döşelidir</strong> — gördüğün anda farkına varırsın. Burada namaz kılmak özellikle faziletlidir.</p>
+
+      <h4>Ravza'ya Nasıl Girilir?</h4>
+      <ul>
+        <li>Bâbüssselâm'dan gir, sağa yürü</li>
+        <li>Kalabalık ve <strong>sıra ile düzenlenmiştir</strong>. Görevlilere uy.</li>
+        <li>Erkek ve kadın için ayrı saatler/girişler vardır</li>
+        <li>İçeride <strong>2 rekat tahiyyetü'l-mescid namazı</strong> kıl, sonra duâ et</li>
+        <li>Kabir ziyareti için yine sırayla</li>
+        <li>Edebli ve sessiz ol, başkasını rahatsız etme</li>
+      </ul>
+      <div class="uyari-kutu"><strong>Kalabalıkta yapılması gerekenler:</strong>
+        <ul style="margin-top:6px; padding-left:18px;">
+          <li>Sırayı bekle, içeride çabuk çık</li>
+          <li>Yüksek sesle ağlama, bağırma — başkasını rahatsız eder</li>
+          <li>Kabir parmaklıklarını tutmaya, öpmeye çalışma (yasaktır)</li>
+          <li>Kıbleye sırtın dönükken duâ etme (kabir tarafına bakarak değil, kıbleye dönerek)</li>
+        </ul>
+      </div>
+
+      <h3>🤲 Ravza'da Okunacak Duâ ve Selâmlamalar</h3>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">1</div><div class="adim-ad">Hz. Peygamber'e Selâm</div></div>
+        <div class="adim-aciklama">Kabrin başında dur, sessizce:</div>
+        <div class="adim-dua">"Esselâmü aleyke yâ Resûlallâh, esselâmü aleyke yâ Nebiyyallâh, esselâmü aleyke yâ Habîballâh, esselâmü aleyke yâ Hayrahalkıllâh." <em>(Selâm sana ey Allah'ın Resûlü, selâm sana ey Allah'ın Nebîsi, selâm sana ey Allah'ın Sevgilisi, selâm sana ey Allah'ın yarattıklarının en hayırlısı.)</em></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">2</div><div class="adim-ad">Hz. Ebû Bekir'e Selâm</div></div>
+        <div class="adim-aciklama">Hz. Peygamber'in hemen yanında. Bir adım sağa kay:</div>
+        <div class="adim-dua">"Esselâmü aleyke yâ Halîfete Resûlillâh, esselâmü aleyke yâ Sıddîk." <em>(Selâm sana ey Resûlullah'ın halîfesi, selâm sana ey Sıddîk.)</em></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">3</div><div class="adim-ad">Hz. Ömer'e Selâm</div></div>
+        <div class="adim-aciklama">Hz. Ebû Bekir'in yanında. Bir adım daha sağa:</div>
+        <div class="adim-dua">"Esselâmü aleyke yâ Emîrel-mü'minîn yâ Ömer." <em>(Selâm sana ey mü'minlerin emîri Ömer.)</em></div>
+      </div>
+
+      <div class="adim">
+        <div class="adim-baslik"><div class="adim-no">4</div><div class="adim-ad">Kendi Duân</div></div>
+        <div class="adim-aciklama">
+          Kıbleye dön (sırtın kabir tarafında olsun), ellerini kaldır, duâ et. Bu yer mukabbel (kabul) yerlerinden. Aile, sevdiklerin, vefat edenler, ümmet için duâ — listendeki herkes için duâ et.
+        </div>
+      </div>
+
+      <h3>📿 Salavât-ı Şerîfe</h3>
+      <p>Medine'de bol bol salavât getirmek özel sevaptır. Hz. Peygamber'e en yakın olduğun yer burası.</p>
+      <div class="dua-blok acik">
+        <div class="dua-blok-baslik" onclick="this.parentElement.classList.toggle('acik')">
+          <div class="dua-blok-ikon">🤲</div>
+          <div style="flex:1"><div class="dua-blok-ad">Salavât-ı İbrâhîmiyye (kısa)</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+          <div class="dua-okunus">Allâhümme salli alâ Muhammedin ve alâ âli Muhammed.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Muhammed'e ve Muhammed'in âl'ine rahmet eyle.</div>
+        </div>
+      </div>
+
+      <h3>🌳 Cennetü'l-Bakî</h3>
+      <p>Mescid-i Nebevî'nin yanındaki sahabe ve ehl-i beyt mezarlığı. Birçok sahabe, Hz. Peygamber'in zevceleri (Hz. Âişe hariç), Hz. Osman, Hz. Hasan ve birçok mübarek burada yatar.</p>
+      <p>Kabristan ziyaret duâsı:</p>
+      <div class="dua-blok">
+        <div class="dua-blok-baslik" onclick="this.parentElement.classList.toggle('acik')">
+          <div class="dua-blok-ikon">🌿</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kabir Ziyareti Selâmı</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">السَّلَامُ عَلَيْكُمْ يَا أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ</div>
+          <div class="dua-okunus">Esselâmü aleyküm yâ ehled-diyâri minel-mü'minîne vel-müslimîn, ve innâ inşâallâhü biküm lâhikûn, nes'elullâhe lenâ ve lekümül-âfiyeh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Mü'min ve Müslüman yurtlarının halkı, selâm üzerinize olsun. İnşâallâh biz de size kavuşacağız. Allah'tan bizim için de sizin için de âfiyet dileriz.</div>
+        </div>
+      </div>
+
+      <h3>🏔️ Medine'de Ziyaret Edilen Yerler</h3>
+      <table class="lebbeyk-tablo">
+        <tr><th>Yer</th><th>Önemi</th></tr>
+        <tr><td><strong>Uhud Şehitliği</strong></td><td>Hz. Hamza, 70 şehid. Uhud Dağı manzaralı.</td></tr>
+        <tr><td><strong>Kuba Mescidi</strong></td><td>İslâm'da ilk mescid. 2 rekat kılmak umre sevabıdır (hadis).</td></tr>
+        <tr><td><strong>Kıbleteyn Mescidi</strong></td><td>Kıblenin Kudüs'ten Kâbe'ye çevrildiği namaz kılınan mescid.</td></tr>
+        <tr><td><strong>Mescid-i Cum'a</strong></td><td>Hz. Peygamber'in Medine'ye girişinde ilk cuma kıldığı yer.</td></tr>
+        <tr><td><strong>Yedi Mescidler</strong></td><td>Hendek savaşı civarındaki sahabe mescidleri.</td></tr>
+        <tr><td><strong>Mescid-i Bilâl</strong></td><td>Hz. Bilâl'in (r.a.) ezan okuduğu konum.</td></tr>
+      </table>
+
+      <div class="sunnet-kutu"><strong>Kuba Mescidi sünneti:</strong> Hz. Peygamber her Cumartesi Kuba Mescidi'ne gider ve orada 2 rekat namaz kılardı. Bu sünneti Medine'deyken yerine getirmeye çalış. "Kim evinde abdest alıp Kuba Mescidi'ne gider ve orada namaz kılarsa, ona umre sevabı verilir." (Nesâî, İbn Mâce)</div>
+
+      <h3>🍇 Medine'ye Has Bereket</h3>
+      <ul>
+        <li><strong>Acve hurması</strong>: Hz. Peygamber'in övdüğü mübarek hurma. "Sabah 7 Acve hurması yiyen, o gün ne büyü ne zehir etkilemez" (hadis). Medine'den alın, evde ailenle paylaş.</li>
+        <li><strong>Medine ekmeği</strong>: Tipik tandır ekmeği, taze yenir.</li>
+        <li><strong>Zemzem Medine'de yok</strong> ama Mescid-i Nebevî'de su sebilleri var.</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 6: İBADET TAKİBİ — Tavaf/Sa'y sayaçları -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-ibadet">
+    <div class="bolum-baslik" onclick="bolumToggle('b-ibadet')">📿 İbadet Takibi <span class="badge altin">Tavaf · Sa'y · Salavat</span></div>
+    <div class="bolum-icerik icerik">
+
+      <p>Tavaf ve Sa'y sırasında her şavtı kaybetmeden takip etmek için bu sayaçları kullan. Şavt tamamlandığında "+1" butonuna bas. Kaza durumunda "−1" geri al, "🔄" sıfırla.</p>
+
+      <!-- TAVAF SAYACI -->
+      <div class="sayac-kart" id="sayac-tavaf-kart">
+        <div class="sayac-baslik">🕋 TAVAF SAYACI</div>
+        <div class="sayac-rakam" id="tavaf-rakam">0</div>
+        <div class="sayac-alt" id="tavaf-alt">7 şavt — Hacer-i Esved'den başla</div>
+        <div class="sayac-noktalar" id="tavaf-noktalar"></div>
+        <div class="sayac-butonlar">
+          <button class="sayac-btn eksi" onclick="tavafDegistir(-1)">−1</button>
+          <button class="sayac-btn" onclick="tavafDegistir(1)">Şavt Tamamlandı +1</button>
+          <button class="sayac-btn sifirla" onclick="tavafSifirla()" title="Sıfırla">🔄</button>
+        </div>
+        <div class="sayac-tamamlandi" id="tavaf-tamam" style="display:none;">✅ Tavaf tamamlandı — Makâm-ı İbrâhîm arkasında 2 rekat namaz</div>
+      </div>
+
+      <!-- SA'Y SAYACI -->
+      <div class="sayac-kart" id="sayac-say-kart">
+        <div class="sayac-baslik">🚶 SA'Y SAYACI</div>
+        <div class="sayac-rakam" id="say-rakam">0</div>
+        <div class="sayac-alt" id="say-alt">7 şavt — Safa'dan başla, Merve'de bit</div>
+        <div class="sayac-noktalar" id="say-noktalar"></div>
+        <div class="sayac-butonlar">
+          <button class="sayac-btn eksi" onclick="sayDegistir(-1)">−1</button>
+          <button class="sayac-btn" onclick="sayDegistir(1)">Şavt Tamamlandı +1</button>
+          <button class="sayac-btn sifirla" onclick="saySifirla()" title="Sıfırla">🔄</button>
+        </div>
+        <div class="sayac-tamamlandi" id="say-tamam" style="display:none;">✅ Sa'y tamamlandı — Halk/Taksir zamanı, umre bitti</div>
+      </div>
+
+      <!-- SALAVAT SAYACI -->
+      <div class="sayac-kart" id="salavat-kart">
+        <div class="sayac-baslik">🤲 SALAVAT SAYACI</div>
+        <div class="sayac-rakam" id="salavat-rakam">0</div>
+        <div class="sayac-alt" id="salavat-alt">Medine'de bol bol</div>
+        <div class="sayac-butonlar">
+          <button class="sayac-btn eksi" onclick="salavatDegistir(-10)">−10</button>
+          <button class="sayac-btn" onclick="salavatDegistir(10)">+10</button>
+          <button class="sayac-btn" onclick="salavatDegistir(33)">+33</button>
+          <button class="sayac-btn" onclick="salavatDegistir(100)">+100</button>
+        </div>
+      </div>
+
+      <h3>🕌 Mescid'de Kıldığım Vakitler</h3>
+      <p>Burada her Mescid-i Haram veya Mescid-i Nebevî'de kıldığın vakti işaretle. Hatırasını ileride okumak güzel olur.</p>
+      <div class="aksiyon-satir" style="margin:8px 0;">
+        <button class="aksiyon-btn bir" onclick="mescidEkle('haram')">🕋 Haram'da +1 vakit</button>
+        <button class="aksiyon-btn bir" onclick="mescidEkle('nebevi')">🕌 Nebevî'de +1 vakit</button>
+        <button class="aksiyon-btn" onclick="mescidEkle('ravza')">🌷 Ravza'da +1 vakit</button>
+      </div>
+      <div class="ilerleme-grid" style="margin-top:10px;">
+        <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="m-haram">0</div><div class="ilerleme-stat-etiket">Haram</div></div>
+        <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="m-nebevi">0</div><div class="ilerleme-stat-etiket">Nebevî</div></div>
+        <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="m-ravza">0</div><div class="ilerleme-stat-etiket">Ravza</div></div>
+        <div class="ilerleme-stat"><div class="ilerleme-stat-rakam" id="m-toplam">0</div><div class="ilerleme-stat-etiket">Toplam</div></div>
+      </div>
+
+      <h3>📖 Hatim Takibi</h3>
+      <p>Umre yolculuğunda 1 hatim yapma hedefi tipiktir. Her okuduğun cüzü tıkla:</p>
+      <div class="cl-liste" id="cuz-liste"></div>
+      <div class="aksiyon-satir" style="margin-top:8px;">
+        <button class="aksiyon-btn kirmizi" onclick="cuzSifirla()">Hatimi sıfırla</button>
+      </div>
+
+      <h3>🌟 Tamamlanan Adımlar (Yolculuk Rozetleri)</h3>
+      <div id="rozet-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:8px; margin-top:10px;"></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 7: DUALAR KÜTÜPHANESİ -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-dualar">
+    <div class="bolum-baslik" onclick="bolumToggle('b-dualar')">🤲 Dualar Kütüphanesi <span class="badge altin">Arapça · Okunuş · Anlam</span></div>
+    <div class="bolum-icerik">
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:14px 18px 8px;letter-spacing:-0.2px;">🎯 Niyet ve Telbiye</h3>
+
+      <div class="dua-blok" data-id="telbiye">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🤲</div>
+          <div style="flex:1"><div class="dua-blok-ad">Telbiye</div><div class="dua-blok-alt">İhrama girdikten sonra sürekli oku</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ ، لَا شَرِيكَ لَكَ</div>
+          <div class="dua-okunus">Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, innel-hamde ven-niğmete leke vel-mülk, lâ şerîke lek.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Buyur Allah'ım buyur! Buyur, Senin hiçbir ortağın yoktur, buyur. Hamd da, nimet de Senindir; mülk de Senin. Senin hiçbir ortağın yoktur.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="niyet">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">✨</div>
+          <div style="flex:1"><div class="dua-blok-ad">Umre Niyet Duâsı</div><div class="dua-blok-alt">Mîkât'ta, ihrama girerken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي</div>
+          <div class="dua-okunus">Allâhümme innî ürîdü'l-umrate, feyessirhâ lî, ve tekabbelhâ minnî.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Ben umreye niyet ettim. Onu bana kolaylaştır ve benden kabul eyle.</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:14px 18px 8px;">🛫 Yolculuk Duâları</h3>
+
+      <div class="dua-blok" data-id="binit">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🛫</div>
+          <div style="flex:1"><div class="dua-blok-ad">Vasıtaya Binerken</div><div class="dua-blok-alt">Uçağa, otobüse binerken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ</div>
+          <div class="dua-okunus">Sübhânellezî sehhare lenâ hâzâ ve mâ künnâ lehû mukrinîn. Ve innâ ilâ rabbinâ lemünkalibûn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Bunu bizim için kullanışlı kılan Allah'ın şanı yücedir, yoksa biz buna güç yetiremezdik. Şüphesiz biz Rabbimize döneceğiz. (Zuhruf 13-14)</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="yolculuk">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌍</div>
+          <div style="flex:1"><div class="dua-blok-ad">Yolculuk Duâsı</div><div class="dua-blok-alt">Yola çıkarken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى ، وَمِنَ الْعَمَلِ مَا تَرْضَى ، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ</div>
+          <div class="dua-okunus">Allâhümme innâ nes'elüke fî seferinâ hâzel-birra vet-takvâ ve minel-ameli mâ terdâ. Allâhümme hevvin aleynâ seferanâ hâzâ vatvi annâ bu'deh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Bu yolculukta Senden iyilik, takvâ ve razı olacağın ameller dileriz. Allah'ım! Bu yolculuğu bize kolaylaştır, mesafesini bize kısalt. (Müslim)</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:14px 18px 8px;">🕋 Tavaf Duâları</h3>
+
+      <div class="dua-blok" data-id="kabe-goruldukte">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🕋</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kâbe'yi İlk Gördüğünde</div><div class="dua-blok-alt">Özel kabul vakti</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ زِدْ هَذَا الْبَيْتَ تَشْرِيفًا وَتَعْظِيمًا وَتَكْرِيمًا وَمَهَابَةً ، وَزِدْ مَنْ شَرَّفَهُ وَكَرَّمَهُ مِمَّنْ حَجَّهُ أَوِ اعْتَمَرَهُ تَشْرِيفًا وَتَكْرِيمًا وَتَعْظِيمًا وَبِرًّا</div>
+          <div class="dua-okunus">Allâhümme zid hâzel-beyte teşrîfen ve ta'zîmen ve tekrîmen ve mehâbeten, ve zid men şerrefehû ve kerremehû mimmen hacceehû ev i'temerahû teşrîfen ve tekrîmen ve ta'zîmen ve birrâ.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Bu beyti şeref, azamet, ikram ve heybette artır. Onu şereflendiren, hac veya umre eden kullarına da şeref, ikram, azamet ve iyilik ihsan eyle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hacer-esved">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">⚫</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hacer-i Esved Selâmı</div><div class="dua-blok-alt">Her şavtın başında</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">بِسْمِ اللَّهِ ، وَاللَّهُ أَكْبَرُ ، لَا إِلَهَ إِلَّا اللَّهُ</div>
+          <div class="dua-okunus">Bismillâhi, vallâhu ekber, lâ ilâhe illallâh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ın adıyla, Allah en büyüktür, Allah'tan başka ilâh yoktur.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="tavaf-dua">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">📿</div>
+          <div style="flex:1"><div class="dua-blok-ad">Tavafta Genel Duâ</div><div class="dua-blok-alt">Şavtlar arasında sürekli</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+          <div class="dua-okunus">Sübhânallâhi velhamdülillâhi velâ ilâhe illallâhü vallâhü ekber, velâ havle velâ kuvvete illâ billâh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ı tesbih ederim, hamd Allah'a mahsustur, Allah'tan başka ilâh yoktur, Allah en büyüktür. Güç ve kuvvet ancak Allah'tandır.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="rukn-yemani">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌟</div>
+          <div style="flex:1"><div class="dua-blok-ad">Rükn-i Yemânî → Hacer-i Esved Arası</div><div class="dua-blok-alt">Her şavtta bu kısımda</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+          <div class="dua-okunus">Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbimiz! Bize dünyada da iyilik, âhirette de iyilik ver. Bizi ateş azâbından koru. (Bakara 201)</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="multezem">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💎</div>
+          <div style="flex:1"><div class="dua-blok-ad">Multezem Duâsı</div><div class="dua-blok-alt">Kabul vakti — Hacer-i Esved ile Kâbe kapısı arası</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنَّكَ تَعْلَمُ سِرِّي وَعَلَانِيَتِي فَاقْبَلْ مَعْذِرَتِي ، وَتَعْلَمُ حَاجَتِي فَأَعْطِنِي سُؤْلِي</div>
+          <div class="dua-okunus">Allâhümme inneke ta'lemü sirrî ve alâniyetî fakbel ma'zireti, ve ta'lemü hâcetî, fe a'tınî sü'lî.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Sen benim gizlimi ve aşikârımı bilirsin, özrümü kabul eyle. İhtiyacımı bilirsin, dileğimi bana ver.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="zemzem">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💧</div>
+          <div style="flex:1"><div class="dua-blok-ad">Zemzem Duâsı</div><div class="dua-blok-alt">Suyu içmeden önce</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا ، وَرِزْقًا وَاسِعًا ، وَشِفَاءً مِنْ كُلِّ دَاءٍ</div>
+          <div class="dua-okunus">Allâhümme innî es'elüke ilmen nâfian, ve rızkan vâsian, ve şifâen min külli dâ'.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Senden faydalı ilim, bol rızık ve her hastalıktan şifa isterim. (İbn Mâce)</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:14px 18px 8px;">🚶 Sa'y Duâları</h3>
+
+      <div class="dua-blok" data-id="safa-merve">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🏔️</div>
+          <div style="flex:1"><div class="dua-blok-ad">Safa ve Merve'de Duâ</div><div class="dua-blok-alt">Her tepecik başında, Kâbe'ye dönerek</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُ أَكْبَرُ ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+          <div class="dua-okunus">Allâhüekber, lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah en büyüktür. Allah'tan başka ilâh yoktur, tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır. O her şeye kâdirdir.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="say-yolu">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🤲</div>
+          <div style="flex:1"><div class="dua-blok-ad">Sa'y Yolunda Duâ</div><div class="dua-blok-alt">Safa-Merve arası yürürken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ اغْفِرْ وَارْحَمْ وَاعْفُ وَتَكَرَّمْ وَتَجَاوَزْ عَمَّا تَعْلَمُ ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ</div>
+          <div class="dua-okunus">Rabbiğfir verham va'fü ve tekerrem ve tecâvez ammâ ta'lem, inneke ente'l-eazzü'l-ekram.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Bağışla, merhamet et, affet, ihsanda bulun. Bildiğin (kusurlarımdan) geçiver. Şüphesiz Sen, en aziz ve en kerem sahibisin.</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:14px 18px 8px;">🕌 Mescid Duâları</h3>
+
+      <div class="dua-blok" data-id="mescid-giris">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🚪</div>
+          <div style="flex:1"><div class="dua-blok-ad">Mescide Girerken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div>
+          <div class="dua-okunus">Allâhümmeftah lî ebvâbe rahmetik.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Bana rahmetinin kapılarını aç. (Müslim)</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="mescid-cikis">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🚪</div>
+          <div style="flex:1"><div class="dua-blok-ad">Mescidden Çıkarken</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ</div>
+          <div class="dua-okunus">Allâhümme innî es'elüke min fadlik.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Senden lütfunu dilerim. (Müslim)</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="ravza-selam">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌷</div>
+          <div style="flex:1"><div class="dua-blok-ad">Ravza'da Selâm</div><div class="dua-blok-alt">Hz. Peygamber'in kabrinde</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا نَبِيَّ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا حَبِيبَ اللَّهِ</div>
+          <div class="dua-okunus">Esselâmü aleyke yâ Resûlallâh, esselâmü aleyke yâ Nebiyyallâh, esselâmü aleyke yâ Habîballâh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Selâm sana ey Allah'ın Resûlü, selâm sana ey Allah'ın Nebîsi, selâm sana ey Allah'ın Sevgilisi.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="salavat">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💚</div>
+          <div style="flex:1"><div class="dua-blok-ad">Salavât-ı Şerîfe</div><div class="dua-blok-alt">Özellikle Medine'de</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+          <div class="dua-okunus">Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Muhammed'e ve Muhammed'in âl'ine, İbrahim'e ve İbrahim'in âl'ine rahmet ettiğin gibi rahmet eyle. Şüphesiz Sen hamde lâyık ve şânı yüce olansın.</div>
+        </div>
+      </div>
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:18px 18px 8px;border-top:2px solid var(--vurgu);padding-top:14px;">🕋 MEKKE'YE ÖZEL — Manevi Atmosfer Duâları</h3>
+
+      <div class="dua-blok" data-id="kabe-onunde">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🕋</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kâbe Önünde Tefekkür Duâsı</div><div class="dua-blok-alt">Kâbe'ye bakarken, oturduğunda</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ أَنْتَ السَّلَامُ ، وَمِنْكَ السَّلَامُ ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div>
+          <div class="dua-okunus">Allâhümme entes-selâm, ve minkes-selâm, tebârekte yâ Zel-celâli vel-ikrâm.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Sen selâmsın, selâm da Sendendir. Ey celâl ve ikram sahibi, mübareksin. (Hz. Peygamber'in selâm sonrası okuduğu — Müslim)</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="seyyidul-istigfar">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌿</div>
+          <div style="flex:1"><div class="dua-blok-ad">Seyyidü'l-İstiğfâr</div><div class="dua-blok-alt">"İstiğfârların efendisi" — günde 1 kez</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ ، خَلَقْتَنِي وَأَنَا عَبْدُكَ ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div>
+          <div class="dua-okunus">Allâhümme ente Rabbî, lâ ilâhe illâ ent, halektenî ve enâ abdük, ve enâ alâ ahdike ve va'dike mestetağt, eûzü bike min şerri mâ sana't, ebû'ü leke bi-ni'metike aleyye, ve ebû'ü bi-zenbî, fağfir lî, feinnehû lâ yağfiruz-zünûbe illâ ent.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Sen benim Rabbimsin, Senden başka ilâh yoktur. Beni Sen yarattın, ben Senin kulunum. Gücüm yettiğince ahdine ve va'dine bağlıyım. Yaptığım kötülüklerin şerrinden Sana sığınırım. Üzerimdeki nimetini de itiraf ederim, günahımı da. Beni bağışla — günahları ancak Sen bağışlarsın. <em>(Buhârî: "Kim bunu kalbinden inanarak gündüz okur akşama varmadan vefat ederse, cennetliktir.")</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="estagfirullah">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💧</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kısa İstiğfâr — 100 Kez</div><div class="dua-blok-alt">Bekleme vaktinde, namaz sonrası</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div>
+          <div class="dua-okunus">Estağfirullâhel-azîm, ellezî lâ ilâhe illâ hüve'l-Hayyü'l-Kayyûm, ve etûbü ileyh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Kendisinden başka ilâh olmayan, Hayy ve Kayyûm olan azîm Allah'tan affımı diler ve O'na tövbe ederim. <em>(Hz. Peygamber bunu 100 kez okurdu — Buhârî)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hz-adem-tövbe">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌱</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hz. Âdem'in Tövbe Duâsı</div><div class="dua-blok-alt">Kâbe önünde, ağlatan duâ</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</div>
+          <div class="dua-okunus">Rabbenâ zalemnâ enfüsenâ, ve in lem tağfir lenâ ve terhamnâ, lenekûnenne minel-hâsirîn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbimiz! Biz kendimize zulmettik. Eğer bizi bağışlamaz ve bize merhamet etmezsen, mutlaka hüsrana uğrayanlardan oluruz. <em>(A'râf 23 — Hz. Âdem'in ilk tövbe duâsı)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hz-yunus">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🐋</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hz. Yûnus Duâsı</div><div class="dua-blok-alt">Sıkıntıdan kurtuluş için — 40 kez</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div>
+          <div class="dua-okunus">Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Senden başka ilâh yoktur. Sen yücesin, ben de zâlimlerden oldum. <em>(Enbiyâ 87 — "Bu duâ ile dua eden hiçbir Müslüman yoktur ki Allah duâsını kabul etmesin" — Tirmizî)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hz-ibrahim-mekke">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🕊️</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hz. İbrâhim'in Mekke Duâsı</div><div class="dua-blok-alt">Kâbe önünde — kendi yapılmış duâdır</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ</div>
+          <div class="dua-okunus">Rabbic'al hâzel-belede âminen, vecnubnî ve benîye en na'büdel-asnâm.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Bu beldeyi (Mekke'yi) emin kıl. Beni ve oğullarımı putlara tapmaktan uzak tut. <em>(İbrâhim 35 — Hz. İbrâhim Kâbe'yi yaparken yaptığı duâ)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hz-ibrahim-zürriyet">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">👶</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hz. İbrâhim'in Salih Evlat Duâsı</div><div class="dua-blok-alt">Çocuğun için, Çocuğunun olması için</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ</div>
+          <div class="dua-okunus">Rabbi heb lî mines-sâlihîn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Bana salih (iyilerden olan) bir evlat ver. <em>(Sâffât 100 — Hz. İbrâhim'in çocuk isteği)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="namaz-ailem">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🤲</div>
+          <div style="flex:1"><div class="dua-blok-ad">"Namaz Kılan Evlat" Duâsı</div><div class="dua-blok-alt">Hz. İbrâhim — çocuğunun namaz ehli olması</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ، رَبَّنَا وَتَقَبَّلْ دُعَاءِ</div>
+          <div class="dua-okunus">Rabbic'alnî mukîmes-salâti ve min zürriyyetî, Rabbenâ ve tekabbel duâ'.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Beni ve neslimden olanları namazı dosdoğru kılanlardan eyle. Rabbimiz! Duâmı kabul et. <em>(İbrâhim 40)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="anne-baba">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">👨‍👩‍👧</div>
+          <div style="flex:1"><div class="dua-blok-ad">Anne-Baba İçin Duâ</div><div class="dua-blok-alt">Vefat etmiş yakın, anne ve baba için</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ، رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ</div>
+          <div class="dua-okunus">Rabbirhamhümâ kemâ rabbeyânî sağîrâ. Rabbenağfir lî velivâlideyye ve lil-mü'minîne yevme yekûmü'l-hisâb.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Onlara, beni küçükken nasıl yetiştirdilerse merhamet et. Rabbimiz! Beni, anne-babamı ve mü'minleri hesap gününde bağışla. <em>(İsrâ 24 + İbrâhim 41)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hacet">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌟</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hâcet Duâsı</div><div class="dua-blok-alt">Bir isteğin için — Mekke'de özel kabul</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">لَا إِلَهَ إِلَّا اللَّهُ الْحَلِيمُ الْكَرِيمُ ، سُبْحَانَ اللَّهِ رَبِّ الْعَرْشِ الْعَظِيمِ ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ، أَسْأَلُكَ مُوجِبَاتِ رَحْمَتِكَ وَعَزَائِمَ مَغْفِرَتِكَ وَالْغَنِيمَةَ مِنْ كُلِّ بِرٍّ وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ</div>
+          <div class="dua-okunus">Lâ ilâhe illallâhül-Halîmül-Kerîm, sübhânallâhi Rabbil-arşil-azîm, elhamdülillâhi Rabbil-âlemîn. Es'elüke mûcibâti rahmetik, ve azâime mağfiretik, vel-ğanîmete min külli birrin, ves-selâmete min külli ism.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Halîm ve Kerîm olan Allah'tan başka ilâh yoktur. Büyük Arşın Rabbi Allah'ın şanı yücedir. Hamd, âlemlerin Rabbi Allah'a mahsustur. Senden rahmetini gerektiren işleri, mağfiretini sağlayan amelleri, her iyilikten payımı, her günahtan selâmeti dilerim. <em>(Tirmizî, İbn Mâce — hâcet duâsı)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hayirli-rizik">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌾</div>
+          <div style="flex:1"><div class="dua-blok-ad">Helâl Rızık Duâsı</div><div class="dua-blok-alt">Hz. Muhammed (s.a.v.) sabah-akşam okurdu</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ</div>
+          <div class="dua-okunus">Allâhümmekfinî bi-helâlike an harâmik, ve ağninî bi-fadlike ammen sivâk.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Bana helâlinden ihsan ederek harâmından koru. Lütfunla beni Senden başkasına muhtaç etme. <em>(Tirmizî)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="zikir-kavi">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💎</div>
+          <div style="flex:1"><div class="dua-blok-ad">Cennet Hazinesi Zikri</div><div class="dua-blok-alt">"Cennetin hazinelerinden bir hazine" (hadis)</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+          <div class="dua-okunus">Lâ havle ve lâ kuvvete illâ billâh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Güç ve kuvvet ancak Allah'tandır. <em>(Hz. Peygamber buyurdu: "Bunu söyle, çünkü cennet hazinelerinden bir hazinedir." — Buhârî, Müslim)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="kelime-tevhid">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">☪️</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kelime-i Tevhid Geniş</div><div class="dua-blok-alt">Tavaf ve bekleme aralarında</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ ، يُحْيِي وَيُمِيتُ ، وَهُوَ حَيٌّ لَا يَمُوتُ ، بِيَدِهِ الْخَيْرُ ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+          <div class="dua-okunus">Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül-mülkü ve lehül-hamdü, yuhyî ve yümît, ve hüve Hayyün lâ yemût, bi-yedihil-hayr, ve hüve alâ külli şey'in kadîr.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'tan başka ilâh yoktur, tektir, ortağı yoktur. Mülk O'nun, hamd O'nadır. Diriltir ve öldürür. O ölümsüz Hayy'dır. Hayır O'nun elindedir. O her şeye kâdirdir. <em>(Tirmizî — bunu 100 kez söyleyene 100 köle azat etmek sevabı verilir)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hatim-duasi">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">📖</div>
+          <div style="flex:1"><div class="dua-blok-ad">Kur'an Hatmi Duâsı</div><div class="dua-blok-alt">Hatim tamamlandığında — uzun</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ ، وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً ، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ ، وَارْزُقْنِي تِلَاوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ ، وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ</div>
+          <div class="dua-okunus">Allâhümmerhamnî bil-Kur'ân, vec'alhü lî imâmen ve nûran ve hüden ve rahmeh. Allâhümme zekkirnî minhü mâ nesîtü, ve allimnî minhü mâ cehiltü, verzuknî tilâvetehû ânâel-leyli ve etrâfen-nehâr, vec'alhü lî hücceten yâ Rabbel-âlemîn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Kur'an ile bana merhamet et. Onu bana rehber, nûr, hidâyet ve rahmet eyle. Unuttuklarımı bana hatırlat, bilmediklerimi öğret. Gece-gündüz onu okumayı bana nasip et. Onu benim için bir hüccet eyle ey âlemlerin Rabbi! <em>(Hatim duâlarından)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="esma-tevessül">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">✨</div>
+          <div style="flex:1"><div class="dua-blok-ad">Esmâ-i Hüsnâ ile Duâ</div><div class="dua-blok-alt">"En güzel isimlerle dua edin" (A'râf 180)</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">يَا أَللَّهُ يَا رَحْمَنُ يَا رَحِيمُ يَا غَفَّارُ يَا سَتَّارُ يَا فَتَّاحُ يَا رَزَّاقُ يَا وَهَّابُ يَا شَافِي يَا هَادِي يَا مُجِيبُ</div>
+          <div class="dua-okunus">Yâ Allâh, Yâ Rahmân, Yâ Rahîm, Yâ Ğaffâr, Yâ Settâr, Yâ Fettâh, Yâ Rezzâk, Yâ Vehhâb, Yâ Şâfî, Yâ Hâdî, Yâ Mücîb.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Ey Allah, ey Rahman (Esirgeyen), ey Rahim (Bağışlayan), ey Gaffar (Çok Affeden), ey Settar (Örtüleyici), ey Fettah (Açan), ey Rezzak (Rızık Veren), ey Vehhab (Bahşeden), ey Şafi (Şifa Veren), ey Hadi (Yol Gösteren), ey Mücib (Duâları Kabul Eden). <em>İhtiyacın olan isimle Allah'a yalvar.</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="hasbiyallah">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🛡️</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hasbünallâh ve Niğme'l-Vekîl</div><div class="dua-blok-alt">Sıkıntıda tevekkül — günde defalarca</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</div>
+          <div class="dua-okunus">Hasbünallâhu ve ni'mel-vekîl.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah bize yeter, O ne güzel vekildir. <em>(Âl-i İmrân 173 — Hz. İbrâhim ateşe atılırken, Hz. Peygamber Bedir'de okudu)</em></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin:18px 18px 8px;border-top:2px solid var(--vurgu);padding-top:14px;">🕌 MEDİNE'YE ÖZEL — Ravza ve Salavât Duâları</h3>
+
+      <div class="dua-blok" data-id="ravza-uzun">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌷</div>
+          <div style="flex:1"><div class="dua-blok-ad">Ravza'da Geniş Selâm ve Duâ</div><div class="dua-blok-alt">Hz. Peygamber'in huzurunda uzun versiyon</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا نَبِيَّ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا حَبِيبَ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا خَيْرَ خَلْقِ اللَّهِ ، السَّلَامُ عَلَيْكَ يَا سَيِّدَ الْمُرْسَلِينَ وَخَاتَمَ النَّبِيِّينَ ، أَشْهَدُ أَنَّكَ قَدْ بَلَّغْتَ الرِّسَالَةَ وَأَدَّيْتَ الْأَمَانَةَ وَنَصَحْتَ الْأُمَّةَ ، فَجَزَاكَ اللَّهُ عَنَّا أَفْضَلَ مَا جَزَى نَبِيًّا عَنْ أُمَّتِهِ</div>
+          <div class="dua-okunus">Esselâmü aleyke yâ Resûlallâh, esselâmü aleyke yâ Nebiyyallâh, esselâmü aleyke yâ Habîballâh, esselâmü aleyke yâ Hayra halkıllâh, esselâmü aleyke yâ Seyyidel-mürselîne ve hâteme'n-nebiyyîn. Eşhedü enneke kad belleğter-risâleh, ve eddeyte'l-emâneh, ve nasahtel-ümmeh, fe cezâkellâhü annâ efdale mâ cezâ Nebiyyen an ümmetih.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Selâm sana ey Allah'ın Resûlü, ey Allah'ın Nebîsi, ey Allah'ın Sevgilisi, ey Allah'ın yaratıklarının en hayırlısı, ey resullerin efendisi ve nebîlerin sonuncusu! Şehâdet ederim ki risâleti tebliğ ettin, emaneti yerine getirdin, ümmete nasihat ettin. Allah, ümmeti adına bir nebîye verdiği en üstün ödülü Sana versin.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="tevessul">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌹</div>
+          <div style="flex:1"><div class="dua-blok-ad">Tevessül Duâsı</div><div class="dua-blok-alt">Hz. Peygamber'i vesile etmek</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ، اللَّهُمَّ بِجَاهِ نَبِيِّكَ الْمُصْطَفَى وَرَسُولِكَ الْمُرْتَضَى ، طَهِّرْ قُلُوبَنَا مِنْ كُلِّ وَصْفٍ يُبَاعِدُنَا عَنْ مُشَاهَدَتِكَ وَمَحَبَّتِكَ</div>
+          <div class="dua-okunus">Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Allâhümme bi-câhi Nebiyyikel-Mustafâ ve Resûlikel-Murtedâ, tahhir kulûbenâ min külli vasfin yübâ'idünâ an müşâhedetike ve mehabbetik.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Muhammed'e ve âl'ine rahmet eyle. Allah'ım, Mustafâ Peygamberinin ve Murtazâ Resûlünün hürmetine, kalplerimizi Senin müşâhedenden ve sevginden bizi uzaklaştıran her sıfattan temizle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="salavat-munciye">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">⛅</div>
+          <div style="flex:1"><div class="dua-blok-ad">Salavât-ı Münciye</div><div class="dua-blok-alt">"Kurtarıcı salavât" — sıkıntıdan kurtuluş</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ ، وَتَرْفَعُنَا بِهَا أَعْلَى الدَّرَجَاتِ ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ ، مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ</div>
+          <div class="dua-okunus">Allâhümme salli alâ seyyidinâ Muhammedin salâten tüncînâ bihâ min cemî'il-ehvâli vel-âfât, ve takzî lenâ bihâ cemî'al-hâcât, ve tütahhirunâ bihâ min cemî'is-seyyiât, ve terfeunâ bihâ a'led-derecât, ve tübelliğunâ bihâ aksâl-ğâyât, min cemî'il-hayrâti fil-hayâti ve ba'del-memât.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Efendimiz Muhammed'e öyle bir rahmet eyle ki, onunla bizi tüm korkulardan ve âfetlerden kurtar, tüm ihtiyaçlarımızı gider, kötülüklerden temizle, en yüksek derecelere yükselt, hayatta ve ölümden sonra her hayırın son noktasına ulaştır.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="salavat-nariye">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🔥</div>
+          <div style="flex:1"><div class="dua-blok-ad">Salavât-ı Nâriye</div><div class="dua-blok-alt">"Ateşten koruyan salavât"</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ ، وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ ، وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ ، وَعَلَى آلِهِ وَصَحْبِهِ ، فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ</div>
+          <div class="dua-okunus">Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil-ukad, ve tenfericu bihil-kürab, ve tukdâ bihil-havâic, ve tünâlü bihir-reğâib, ve hüsnül-havâtim, ve yüstaska'l-ğamâmü bi-vechihil-kerîm, ve alâ âlihî ve sahbih, fî külli lemhatin ve nefesin biadedi külli ma'lûmin lek.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Efendimiz Muhammed'e tam bir rahmet ve eksiksiz selâm eyle. O, kendisiyle düğümlerin çözüldüğü, kederlerin dağıldığı, ihtiyaçların giderildiği, isteklerin nâil olunduğu ve hayırlı sonların kazanıldığı Peygamber'dir. Onun kerim yüzüyle bulutlardan yağmur istenir. Âl'ine ve ashabına da her an, her nefesle Senin bildiğin her şeyin sayısınca rahmet eyle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="salavat-tefric">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌅</div>
+          <div style="flex:1"><div class="dua-blok-ad">Salavât-ı Tefrîciyye</div><div class="dua-blok-alt">"Sıkıntıyı açan salavât"</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً عَلَى سَيِّدِنَا مُحَمَّدٍ صَاحِبِ التَّاجِ وَالْمِعْرَاجِ وَالْبُرَاقِ وَالْعَلَمِ ، دَافِعِ الْبَلَاءِ وَالْوَبَاءِ وَالْقَحْطِ وَالْمَرَضِ وَالْأَلَمِ ، اسْمُهُ مَكْتُوبٌ مَرْفُوعٌ مَشْفُوعٌ مَنْقُوشٌ فِي اللَّوْحِ وَالْقَلَمِ ، سَيِّدِ الْعَرَبِ وَالْعَجَمِ</div>
+          <div class="dua-okunus">Allâhümme salli salâten kâmileten alâ seyyidinâ Muhammedin, sâhibit-tâci vel-mi'râci vel-burâki vel-alem, dâfi'il-belâi vel-vebâi vel-kahti vel-meradi vel-elem, ismühû mektûbun merfû'un meşfû'un menkûşun fil-levhi vel-kalem, seyyidil-Arabi vel-Acem.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Tâcın, mi'râcın, Burak'ın ve sancağın sahibi; belânın, vebanın, kıtlığın, hastalığın ve elemin def'edicisi olan; adı yazılmış, yükseltilmiş, şefaatçi kılınmış, Levh-i Mahfûz ve Kalem'de işlenmiş; Arap ve Acem'in efendisi Efendimiz Muhammed'e kâmil bir rahmet eyle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="cennet-baki">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🪦</div>
+          <div style="flex:1"><div class="dua-blok-ad">Cennetü'l-Bakî Duâsı</div><div class="dua-blok-alt">Mezarlığa girerken — sahabe ve ehl-i beyt için</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">السَّلَامُ عَلَيْكُمْ يَا أَهْلَ الْبَقِيعِ ، السَّلَامُ عَلَيْكُمْ يَا أَصْحَابَ رَسُولِ اللَّهِ ، السَّلَامُ عَلَيْكُمْ يَا آلَ بَيْتِ النُّبُوَّةِ ، اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ ، وَأَلْحِقْنَا بِهِمْ فِي الصَّالِحِينَ</div>
+          <div class="dua-okunus">Esselâmü aleyküm yâ ehlel-Bakî, esselâmü aleyküm yâ ashâbe Resûlillâh, esselâmü aleyküm yâ âle beyti'n-nübüvveh. Allâhümme'ğfir lehüm verhamhüm, ve elhıknâ bihim fis-sâlihîn.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Selâm size ey Bakî halkı! Selâm size ey Resûlullah'ın sahabeleri! Selâm size ey peygamberlik hanesinin ehl-i beyti! Allah'ım! Onları bağışla, onlara merhamet et, bizi de salihler arasında onlara kavuştur.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="uhud-sehid">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">⚔️</div>
+          <div style="flex:1"><div class="dua-blok-ad">Uhud Şehîdleri İçin Duâ</div><div class="dua-blok-alt">Hz. Hamza ve 70 şehid'in başında</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">السَّلَامُ عَلَيْكُمْ يَا شُهَدَاءَ أُحُدٍ ، السَّلَامُ عَلَيْكَ يَا سَيِّدَ الشُّهَدَاءِ يَا حَمْزَةَ بْنَ عَبْدِ الْمُطَّلِبِ ، رَضِيَ اللَّهُ عَنْكُمْ أَجْمَعِينَ ، اللَّهُمَّ اجْعَلْنَا مَعَهُمْ فِي الْجَنَّةِ</div>
+          <div class="dua-okunus">Esselâmü aleyküm yâ şühedâe Uhud, esselâmü aleyke yâ seyyideş-şühedâ' yâ Hamzete'bne Abdilmuttalib, radıyallâhu anhüm ecmaîn. Allâhümmec'alnâ meahüm fil-cenneh.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Selâm size ey Uhud şehîdleri! Selâm sana ey şehîdlerin efendisi ey Hamza b. Abdilmuttalib! Allah hepinizden razı olsun. Allah'ım! Bizi cennette onlarla beraber eyle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="ravza-fatih">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🤲</div>
+          <div style="flex:1"><div class="dua-blok-ad">Ravza'da Kendi İçin Duâ</div><div class="dua-blok-alt">Selâm sonrası, kıbleye dönerek</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُمَّ إِنِّي أَسْأَلُكَ بِجَاهِ نَبِيِّكَ وَحُرْمَتِهِ وَمَنْزِلَتِهِ عِنْدَكَ ، أَنْ تَغْفِرَ لِي ذُنُوبِي وَتُيَسِّرَ أُمُورِي ، وَتَجْعَلَ هَذِهِ الزِّيَارَةَ مَقْبُولَةً ، وَأَنْ تَجْمَعَنِي بِنَبِيِّكَ فِي جَنَّتِكَ</div>
+          <div class="dua-okunus">Allâhümme innî es'elüke bi-câhi Nebiyyike ve hürmetihî ve menziletihî indek, en tağfira lî zünûbî ve tüyessira ümûrî, ve tec'ale hâzihiz-ziyârate makbûleh, ve en tecma'anî bi-Nebiyyike fî cennetik.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah'ım! Senden Peygamberinin hürmeti, mertebesi ve Senin yanındaki makamı hakkı için dilerim ki günahlarımı bağışla, işlerimi kolaylaştır, bu ziyareti kabul eyle, beni cennetinde Peygamberinle beraber eyle.</div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="aile-medine">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">👨‍👩‍👧</div>
+          <div style="flex:1"><div class="dua-blok-ad">Ailem İçin Geniş Duâ</div><div class="dua-blok-alt">Ravza'da, Mescid-i Haram'da</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ ، وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</div>
+          <div class="dua-okunus">Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yün, vec'alnâ lil-müttekîne imâmâ.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbimiz! Eşlerimizden ve nesillerimizden bizim için göz aydınlığı olanlar ihsan et, bizi takvâ sahiplerine önder eyle. <em>(Furkân 74 — eş ve çocuk için en güzel duâ)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="rabb-i-zidni">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">📚</div>
+          <div style="flex:1"><div class="dua-blok-ad">İlim Duâsı</div><div class="dua-blok-alt">Hz. Peygamber çokça okurdu</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ زِدْنِي عِلْمًا</div>
+          <div class="dua-okunus">Rabbi zidnî ilmâ.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! İlmimi artır. <em>(Tâhâ 114)</em></div>
+        </div>
+      </div>
+
+      <div class="dua-blok" data-id="rabbisrah">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💪</div>
+          <div style="flex:1"><div class="dua-blok-ad">Hz. Musa'nın Sıkıntı Duâsı</div><div class="dua-blok-alt">Konuşma/iş öncesi, zorluklarda</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي</div>
+          <div class="dua-okunus">Rabbişrah lî sadrî ve yessir lî emrî, vahlül ukdeten min lisânî yefkahû kavlî.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rabbim! Göğsümü genişlet, işimi kolaylaştır, dilimden düğümü çöz ki sözümü anlasınlar. <em>(Tâhâ 25-28 — Hz. Musa'nın firavunla konuşurken yaptığı duâ)</em></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 8: ÇOCUKLA UMRE (Minik İhram) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-cocuk">
+    <div class="bolum-baslik" onclick="bolumToggle('b-cocuk')">👶 Minik İhram <span class="badge altin">4 yaşınız için</span></div>
+    <div class="bolum-icerik icerik">
+
+      <div class="cocuk-kart">
+        <h4>🌸 Çocuğa Umre'yi Anlatma</h4>
+        <p>4 yaşındaki çocuğun için sadece bilgi vermek değil, <strong>heyecan ve sevgi aşılamak</strong> önemli. Umre öncesi evde Kâbe resimleri göster, "biz oraya gideceğiz, Allah'ın evine ziyarete" de.</p>
+      </div>
+
+      <h3>👶 Çocukla Pratik Tüyolar</h3>
+      <ul>
+        <li><strong>Puset al</strong>: 4 yaş için hafif, katlanabilir puset şart. Yolda çok yürünür.</li>
+        <li><strong>Sıkı tutuş kayışı</strong>: Mescid-i Haram'da kalabalıkta kaybolmasın diye bileğine bağla — anne-baba bileğine küçük kayış</li>
+        <li><strong>İsim kartı</strong>: Çocuğun cebine TAM AD + telefon yazılı kart. Bir Suudi vatandaşı bulursa size ulaşır.</li>
+        <li><strong>Foto + bilgi</strong>: Telefondan onun fotoğrafını her gün çıkar, kıyafetinin renkleri yazılı not</li>
+        <li><strong>Su + atıştırmalık</strong>: Termoste su, kuru meyve, kraker. Kalabalıkta acıkmasın.</li>
+        <li><strong>Yorulduğunda dur</strong>: Çocuk yorulunca <strong>otele dön</strong>. İbadeti zorlama — yetişkin oluştuğunda sevap onun olur.</li>
+        <li><strong>Sırayla dön</strong>: Eşinle değişimli ol — bir sefer biri ibadet, biri çocukla kalsın.</li>
+      </ul>
+
+      <h3>🤲 Çocuk İçin Ezber Edilecek Mini Dualar</h3>
+      <div class="dua-blok">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">🌟</div>
+          <div style="flex:1"><div class="dua-blok-ad">Bismillah</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <div class="dua-okunus">Bismillâhirrahmânirrahîm.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Rahmân ve Rahîm olan Allah'ın adıyla.</div>
+        </div>
+      </div>
+      <div class="dua-blok">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">💚</div>
+          <div style="flex:1"><div class="dua-blok-ad">Tahmid (Şükür)</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">الْحَمْدُ لِلَّهِ</div>
+          <div class="dua-okunus">Elhamdülillah.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Hamd Allah'a mahsustur. (Yemek sonrası, güzel bir şey görünce)</div>
+        </div>
+      </div>
+      <div class="dua-blok">
+        <div class="dua-blok-baslik" onclick="duaBlokToggle(this)">
+          <div class="dua-blok-ikon">✨</div>
+          <div style="flex:1"><div class="dua-blok-ad">Tekbir</div></div>
+        </div>
+        <div class="dua-blok-icerik">
+          <div class="dua-arapca">اللَّهُ أَكْبَرُ</div>
+          <div class="dua-okunus">Allâhüekber.</div>
+          <div class="dua-anlam"><strong>Anlam:</strong> Allah en büyüktür. (Kâbe'yi görünce, namaza başlarken)</div>
+        </div>
+      </div>
+
+      <h3>🏆 Çocuk Rozetleri</h3>
+      <p>Yolculuğun her aşamasında çocuğunla bunları işaretleyin — onunla birlikte tıklayın, kazandı diye sevinin:</p>
+      <div id="cocuk-rozet-grid" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+
+      <h3>📚 Çocuğa Söylenecek Hikayeler</h3>
+      <ul>
+        <li><strong>Hz. İsmail ve Zemzem:</strong> "Annesi Hz. Hâcer su ararken Hz. İsmail bebek ayağıyla çukur yapmış, Allah oradan su çıkarmış — biz şimdi o suyu içiyoruz."</li>
+        <li><strong>Hz. İbrahim Kâbe'yi yaparken:</strong> "Hz. İbrahim ve oğlu Hz. İsmail Allah için bu evi yaptılar. Biz şimdi onların yaptığı evi ziyaret ediyoruz."</li>
+        <li><strong>Fil ordusu:</strong> "Eskiden kötü adamlar Kâbe'yi yıkmaya gelmiş, Allah küçük kuşlarla onları yok etmiş. Allah Kâbe'yi koruyor."</li>
+      </ul>
+
+      <div class="cocuk-kart">
+        <h4>💖 Dönüşten Sonra</h4>
+        <p>Eve döndüğünüzde çocuğunun ezberlediği duaları arkadaşlarına anlatmasını teşvik et. Hatıra defterine onunla birlikte "Mekke'de en çok ne sevdin?" diye yaz. Kalbinde iz bırakacak.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 9: PRATİK BİLGİ -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-pratik">
+    <div class="bolum-baslik" onclick="bolumToggle('b-pratik')">🌍 Pratik Bilgi <span class="badge">Sözlük · Acil · Tüyolar</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>🌡️ Hava Durumu Beklentisi (Yıl sonu — Ekim-Aralık)</h3>
+      <ul>
+        <li><strong>Mekke:</strong> Gündüz 25-32°C, gece 18-23°C. Genelde kuru, yağmur nadir.</li>
+        <li><strong>Medine:</strong> Gündüz 22-28°C, gece 12-17°C — Mekke'den daha serin, akşamları soğuk olabilir.</li>
+        <li><strong>Mescid içi:</strong> Klimalı, çok serin. Hırka, çorap yanına al.</li>
+      </ul>
+
+      <h3>💱 Para Birimi: Suudi Riyali (SAR)</h3>
+      <ul>
+        <li>1 SAR ≈ 10-12 TL (kur değişken)</li>
+        <li>Türk Lirası kabul edilmez — döviz değiştir veya kart kullan</li>
+        <li>Kredi/banka kartı her yerde çalışır</li>
+        <li>Bahşiş (otel temizlik, taksi) — 5-10 SAR uygun</li>
+      </ul>
+
+      <h3>📞 Acil İletişim</h3>
+      <table class="lebbeyk-tablo">
+        <tr><th>Yer</th><th>Telefon</th></tr>
+        <tr><td>T.C. Cidde Başkonsolosluğu</td><td>+966 12 261 1111</td></tr>
+        <tr><td>T.C. Riyad Büyükelçiliği</td><td>+966 11 488 0676</td></tr>
+        <tr><td>Suudi Polis</td><td>999</td></tr>
+        <tr><td>Suudi Ambulans/Sağlık</td><td>997</td></tr>
+        <tr><td>Suudi Trafik</td><td>993</td></tr>
+        <tr><td>Diyanet Umre Rehberi</td><td>(Programınla beraber gelir)</td></tr>
+      </table>
+
+      <h3>🗣️ Türkçe-Arapça Pratik Sözlük</h3>
+      <p style="font-size:12px; color:var(--soft); margin-bottom:10px; font-style:italic;">Konuşurken bunlara ihtiyacın olacak. Telaffuzu yaklaşık yazılmış, Arap kardeşlerimiz seni anlayacaktır.</p>
+
+      <h4>🤝 Selâmlama ve Nezaket</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Selâm aleyküm</td><td>Esselâmü aleyküm — السَّلَامُ عَلَيْكُمْ</td></tr>
+        <tr><td>Selâma karşılık</td><td>Vealeykümüsselâm — وَعَلَيْكُمُ السَّلَامُ</td></tr>
+        <tr><td>Allah'a emanet ol</td><td>Fî emânillâh — فِي أَمَانِ اللَّهِ</td></tr>
+        <tr><td>Hoş geldiniz</td><td>Merhabâ / Ehlen ve sehlen — مَرْحَبًا / أَهْلًا وَسَهْلًا</td></tr>
+        <tr><td>Allah razı olsun</td><td>Cezâkellâhü hayrâ — جَزَاكَ اللَّهُ خَيْرًا</td></tr>
+        <tr><td>Senden de razı olsun</td><td>Ve iyyâk — وَإِيَّاكَ</td></tr>
+        <tr><td>Teşekkür ederim</td><td>Şükran — شُكْرًا</td></tr>
+        <tr><td>Rica ederim</td><td>Afvan — عَفْوًا</td></tr>
+        <tr><td>Lütfen</td><td>Min fadlik (e) — مِنْ فَضْلِكَ / كِ</td></tr>
+        <tr><td>Özür dilerim</td><td>Esif (e) — آسِفٌ / آسِفَة</td></tr>
+        <tr><td>Evet / Hayır</td><td>Naam / Lâ — نَعَمْ / لَا</td></tr>
+        <tr><td>Tamam</td><td>Tayyib / Mâşî — طَيِّب / مَاشِي</td></tr>
+        <tr><td>Tanıştığımıza memnun oldum</td><td>Tşerreftü bike — تَشَرَّفْتُ بِكَ</td></tr>
+      </table>
+
+      <h4>🚻 Temel İhtiyaçlar (Mescid'de)</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Tuvalet nerede?</td><td>Eynel-hammâm? — أَيْنَ الْحَمَّامُ؟</td></tr>
+        <tr><td>Abdest yeri nerede?</td><td>Eyne mekânü'l-vudû'? — أَيْنَ مَكَانُ الْوُضُوءِ؟</td></tr>
+        <tr><td>Su nerede?</td><td>Eynel-mâ'? — أَيْنَ الْمَاءُ؟</td></tr>
+        <tr><td>Zemzem nerede?</td><td>Eynez-zemzem? — أَيْنَ زَمْزَمُ؟</td></tr>
+        <tr><td>Kıble ne yönde?</td><td>Eynel-kıble? — أَيْنَ الْقِبْلَةُ؟</td></tr>
+        <tr><td>Kadınlar bölümü nerede?</td><td>Eyne kısmü'n-nisâ'? — أَيْنَ قِسْمُ النِّسَاءِ؟</td></tr>
+        <tr><td>Erkekler bölümü nerede?</td><td>Eyne kısmü'r-ricâl? — أَيْنَ قِسْمُ الرِّجَالِ؟</td></tr>
+        <tr><td>Bâbüssselâm nerede?</td><td>Eyne bâbüsselâm? — أَيْنَ بَابُ السَّلَامِ؟</td></tr>
+        <tr><td>Safa kapısı nerede?</td><td>Eyne bâbüs-safâ? — أَيْنَ بَابُ الصَّفَا؟</td></tr>
+        <tr><td>Çıkış nerede?</td><td>Eynel-hurûc? — أَيْنَ الْخُرُوجُ؟</td></tr>
+        <tr><td>Asansör nerede?</td><td>Eynel-misâd? — أَيْنَ الْمِصْعَدُ؟</td></tr>
+      </table>
+
+      <h4>🚖 Yol Sorma ve Yer</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Kâbe ne tarafta?</td><td>Fî eyyi cihâtin el-Ka'be? — فِي أَيِّ جِهَةٍ الْكَعْبَةُ؟</td></tr>
+        <tr><td>Otelime nasıl dönerim?</td><td>Keyfe e'ûdü ilâ fundukî? — كَيْفَ أَعُودُ إِلَى فُنْدُقِي؟</td></tr>
+        <tr><td>Bu yol nereye?</td><td>İlâ eyne hâzâ et-tarîk? — إِلَى أَيْنَ هَذَا الطَّرِيقُ؟</td></tr>
+        <tr><td>Sağa / sola</td><td>Yemînen / yesâran — يَمِينًا / يَسَارًا</td></tr>
+        <tr><td>Düz devam</td><td>İlel-emâm — إِلَى الْأَمَامِ</td></tr>
+        <tr><td>Geri dön</td><td>İrcı' — اِرْجِعْ</td></tr>
+        <tr><td>Yakın mı?</td><td>Karîb? — قَرِيب؟</td></tr>
+        <tr><td>Uzak mı?</td><td>Baîd? — بَعِيد؟</td></tr>
+        <tr><td>Yürüyerek</td><td>Sayren ale'l-akdâm — سَيْرًا عَلَى الْأَقْدَامِ</td></tr>
+        <tr><td>Taksi</td><td>Tâksî / Sayyâra ücra — تَاكْسِي / سَيَّارَة أُجْرَة</td></tr>
+        <tr><td>Otobüs durağı</td><td>Mevkıfül-bâs — مَوْقِفُ الْبَاصِ</td></tr>
+        <tr><td>Havalimanı</td><td>Matâr — مَطَار</td></tr>
+        <tr><td>Otel</td><td>Funduk — فُنْدُق</td></tr>
+        <tr><td>Adres</td><td>Unvân — عُنْوَان</td></tr>
+      </table>
+
+      <h4>🍽️ Yemek ve Su</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Bu helal mi?</td><td>Hel hâzâ helâl? — هَلْ هَذَا حَلَال؟</td></tr>
+        <tr><td>Yemek listesi</td><td>Kâimetü't-ta'âm — قَائِمَةُ الطَّعَامِ</td></tr>
+        <tr><td>Hesap lütfen</td><td>El-hisâb min fadlik — الْحِسَابُ مِنْ فَضْلِكَ</td></tr>
+        <tr><td>Su lütfen</td><td>Mâ' min fadlik — مَاءٌ مِنْ فَضْلِكَ</td></tr>
+        <tr><td>Sıcak / soğuk</td><td>Sâhın / bârid — سَاخِن / بَارِد</td></tr>
+        <tr><td>Tatlı / acılı</td><td>Hulüvv / hâr — حُلْو / حَار</td></tr>
+        <tr><td>Az tuzlu</td><td>Aklû milhan — أَقَلُّ مِلْحًا</td></tr>
+        <tr><td>Çocuk için</td><td>Lit-tıfl — لِلطِّفْلِ</td></tr>
+        <tr><td>Vejetaryen</td><td>Nebâtî — نَبَاتِي</td></tr>
+        <tr><td>Çay / kahve</td><td>Şây / kahve — شَاي / قَهْوَة</td></tr>
+        <tr><td>Süt</td><td>Halîb — حَلِيب</td></tr>
+        <tr><td>Hurma</td><td>Temr — تَمْر</td></tr>
+        <tr><td>Ekmek</td><td>Hubz — خُبْز</td></tr>
+        <tr><td>Et / tavuk / balık</td><td>Lahm / Decâc / Semek — لَحْم / دَجَاج / سَمَك</td></tr>
+        <tr><td>Pirinç</td><td>Erüzz — أَرُزّ</td></tr>
+        <tr><td>Yumurta</td><td>Beyd — بَيْض</td></tr>
+        <tr><td>Meyve / sebze</td><td>Fâkihe / Hudravât — فَاكِهَة / خَضْرَاوَات</td></tr>
+        <tr><td>Çatal / kaşık</td><td>Şevke / mil'ake — شَوْكَة / مِلْعَقَة</td></tr>
+        <tr><td>Peçete</td><td>Mendîl — مَنْدِيل</td></tr>
+        <tr><td>Tuz / şeker</td><td>Milh / sükker — مِلْح / سُكَّر</td></tr>
+      </table>
+
+      <h4>💰 Pazarlık ve Alışveriş</h4>
+      <p style="font-size:11px; color:var(--soft); font-style:italic; margin:6px 0 8px;"><strong>Pazarlık ipucu:</strong> Suudi Arabistan'da pazarda (özellikle hediyelik dükkânlarında) pazarlık normaldir, marketlerde ve restoranlarda değil. İlk söyleneni %30-40 indir, oradan başla. Gülümseyerek, kibarca, ama kararlı.</p>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Ne kadar?</td><td>Bikem? — بِكَمْ؟</td></tr>
+        <tr><td>Çok pahalı</td><td>Gâlin ciddân — غَالٍ جِدًّا</td></tr>
+        <tr><td>İndirim lütfen</td><td>Hasım min fadlik — خَصْم مِنْ فَضْلِكَ</td></tr>
+        <tr><td>Daha az olur mu?</td><td>Mümkin akal? — مُمْكِن أَقَلّ؟</td></tr>
+        <tr><td>Son fiyatın?</td><td>Âhirüs-si'r? — آخِرُ السِّعْرِ؟</td></tr>
+        <tr><td>Bu çok</td><td>Hâzâ kesîr — هَذَا كَثِيرٌ</td></tr>
+        <tr><td>Bu az</td><td>Hâzâ kalîl — هَذَا قَلِيلٌ</td></tr>
+        <tr><td>İndirim var mı?</td><td>Hel hünâke hasım? — هَلْ هُنَاكَ خَصْم؟</td></tr>
+        <tr><td>Daha ucuz var mı?</td><td>Hel yûcedu erhas? — هَلْ يُوجَدُ أَرْخَص؟</td></tr>
+        <tr><td>Sadece bakıyorum</td><td>Etefarrec fakat — أَتَفَرَّجُ فَقَطْ</td></tr>
+        <tr><td>Düşün mü düşünmüyor mu?</td><td>Münâkaşa? — مُنَاقَشَة؟</td></tr>
+        <tr><td>Bunu alacağım</td><td>Sa eştarî hâzâ — سَأَشْتَرِي هَذَا</td></tr>
+        <tr><td>Almıyorum</td><td>Lâ üştarî / Şükran — لَا أَشْتَرِي / شُكْرًا</td></tr>
+        <tr><td>Başkasını gösterir misin?</td><td>Erinî âhar? — أَرِنِي آخَر؟</td></tr>
+        <tr><td>Tekrar gelirim</td><td>Se a'ûdü — سَأَعُودُ</td></tr>
+        <tr><td>Nakit ödeyeceğim</td><td>Üdfeu nakdân — أَدْفَعُ نَقْدًا</td></tr>
+        <tr><td>Kart kabul ediyor musunuz?</td><td>Tekbelün el-bitâka? — تَقْبَلُونَ الْبِطَاقَةَ؟</td></tr>
+        <tr><td>Para üstü</td><td>El-bâkî — الْبَاقِي</td></tr>
+        <tr><td>Tamam, anlaştık</td><td>Tayyib, ittefaknâ — طَيِّبْ، اِتَّفَقْنَا</td></tr>
+        <tr><td>Hediye olarak alıyorum</td><td>Eşterîhi hediyyeten — أَشْتَرِيهِ هَدِيَّةً</td></tr>
+        <tr><td>Kaliteli mi?</td><td>Hel hüve cüde? — هَلْ هُوَ جُيِّد؟</td></tr>
+        <tr><td>Garantisi var mı?</td><td>Hel lehû damân? — هَلْ لَهُ ضَمَان؟</td></tr>
+      </table>
+
+      <h4>👶 Çocukla İlgili</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Bebek / çocuk</td><td>Tıfl — طِفْل</td></tr>
+        <tr><td>4 yaşında</td><td>Umrühû erbeu sinîn — عُمْرُهُ أَرْبَعُ سِنِين</td></tr>
+        <tr><td>Çocuğum kayboldu</td><td>Tıflî mefkud — طِفْلِي مَفْقُود</td></tr>
+        <tr><td>Bebek bezi</td><td>Hıfâda — حِفَاضَة</td></tr>
+        <tr><td>Süt mama</td><td>Halîb sınâî — حَلِيب صِنَاعِي</td></tr>
+        <tr><td>Biberon</td><td>Reddâa — رَضَّاعَة</td></tr>
+        <tr><td>Çocuk doktoru</td><td>Tabîb el-etfâl — طَبِيبُ الْأَطْفَالِ</td></tr>
+        <tr><td>Bebek arabası</td><td>Arabe lit-tıfl — عَرَبَة لِلطِّفْلِ</td></tr>
+        <tr><td>Çocuk emanet odası</td><td>Ğurfetü't-tıfl — غُرْفَةُ الطِّفْلِ</td></tr>
+      </table>
+
+      <h4>🆘 Acil Durumlar</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Yardım edin!</td><td>Sâidnî / Sâidûnâ! — سَاعِدْنِي / سَاعِدُونَا!</td></tr>
+        <tr><td>Acil!</td><td>Tavâri'! — طَوَارِئ!</td></tr>
+        <tr><td>Hastayım</td><td>Enâ marîd — أَنَا مَرِيض</td></tr>
+        <tr><td>Karnım ağrıyor</td><td>Yu'limünî batnî — يُؤْلِمُنِي بَطْنِي</td></tr>
+        <tr><td>Başım ağrıyor</td><td>Yu'limünî re'sî — يُؤْلِمُنِي رَأْسِي</td></tr>
+        <tr><td>Ateşim var</td><td>İndî harâra — عِنْدِي حَرَارَة</td></tr>
+        <tr><td>Doktor lazım</td><td>Ehtâcü tabîb — أَحْتَاجُ طَبِيب</td></tr>
+        <tr><td>Hastane</td><td>Müstaşfâ — مُسْتَشْفَى</td></tr>
+        <tr><td>Eczane</td><td>Saydeliyye — صَيْدَلِيَّة</td></tr>
+        <tr><td>İlaç</td><td>Devâ' — دَوَاء</td></tr>
+        <tr><td>Polis</td><td>Şurta — شُرْطَة</td></tr>
+        <tr><td>Ambulans</td><td>İs'âf — إِسْعَاف</td></tr>
+        <tr><td>Türkiye Konsolosluğu</td><td>El-kunsuliyye et-Türkiyye — الْقُنْصُلِيَّة التُّرْكِيَّة</td></tr>
+        <tr><td>Pasaportum kayboldu</td><td>Cevâz seferî daa'a — جَوَازُ سَفَرِي ضَاعَ</td></tr>
+        <tr><td>Bagajım kayboldu</td><td>Hakîbetî mefkude — حَقِيبَتِي مَفْقُودَة</td></tr>
+        <tr><td>Telefonum çalındı</td><td>Cevvâlî sürika — جَوَّالِي سُرِقَ</td></tr>
+        <tr><td>Türkçe bilen biri</td><td>Ahad yetekellem türkiyye — أَحَدٌ يَتَكَلَّمُ تُرْكِيَّة</td></tr>
+        <tr><td>Allah aşkına yardım</td><td>Sâidnî lillâh — سَاعِدْنِي لِلَّهِ</td></tr>
+      </table>
+
+      <h4>⏰ Zaman ve Sayılar</h4>
+      <table class="lebbeyk-tablo">
+        <tr><th>Türkçe</th><th>Arapça (Okunuş)</th></tr>
+        <tr><td>Saat kaç?</td><td>Kemis-sâa? — كَمِ السَّاعَة؟</td></tr>
+        <tr><td>Saat 3</td><td>Es-sâatü'l-sâlise — السَّاعَةُ الثَّالِثَة</td></tr>
+        <tr><td>Şimdi</td><td>El-ân — الْآنَ</td></tr>
+        <tr><td>Sonra</td><td>Ba'dîn — بَعْدِين</td></tr>
+        <tr><td>Yarın</td><td>Ğaden — غَدًا</td></tr>
+        <tr><td>Bugün</td><td>El-yevm — الْيَوْمَ</td></tr>
+        <tr><td>Dün</td><td>Ems — أَمْس</td></tr>
+        <tr><td>Sabah / akşam</td><td>Sabâh / mesâ' — صَبَاح / مَسَاء</td></tr>
+        <tr><td>Çabuk / yavaş</td><td>Bisür'a / büt'an — بِسُرْعَة / بِبُطْء</td></tr>
+        <tr><td>Bekle lütfen</td><td>İntazır min fadlik — اِنْتَظِرْ مِنْ فَضْلِكَ</td></tr>
+      </table>
+
+      <h3>🔢 Sayılar</h3>
+      <table class="lebbeyk-tablo">
+        <tr><th>Sayı</th><th>Arapça</th><th>Sayı</th><th>Arapça</th></tr>
+        <tr><td>0</td><td>sıfr (صفر)</td><td>11</td><td>ehad aşar (احد عشر)</td></tr>
+        <tr><td>1</td><td>vâhid (واحد)</td><td>12</td><td>isnâ aşar (اثنا عشر)</td></tr>
+        <tr><td>2</td><td>isnân (اثنان)</td><td>20</td><td>işrûn (عشرون)</td></tr>
+        <tr><td>3</td><td>selâse (ثلاثة)</td><td>30</td><td>selâsûn (ثلاثون)</td></tr>
+        <tr><td>4</td><td>erbaa (أربعة)</td><td>50</td><td>hamsûn (خمسون)</td></tr>
+        <tr><td>5</td><td>hamse (خمسة)</td><td>100</td><td>mie (مائة)</td></tr>
+        <tr><td>6</td><td>sitte (ستة)</td><td>500</td><td>hams-mie (خمسمائة)</td></tr>
+        <tr><td>7</td><td>seb'a (سبعة)</td><td>1000</td><td>elf (ألف)</td></tr>
+        <tr><td>8</td><td>semâniye (ثمانية)</td><td>—</td><td>—</td></tr>
+        <tr><td>9</td><td>tis'a (تسعة)</td><td>—</td><td>—</td></tr>
+        <tr><td>10</td><td>aşara (عشرة)</td><td>—</td><td>—</td></tr>
+      </table>
+      <div class="bilgi-kutu"><strong>Pazarlıkta kullanım:</strong> "Hamse riyâl?" (5 riyal mi?) — "Lâ, aşara" (Hayır, 10) — "Yallâ, semâniye?" (Hadi, 8?)</div>
+
+      <h3>🔢 Sayılar</h3>
+      <ul style="columns:2;">
+        <li>1 — vâhid (واحد)</li>
+        <li>2 — isnân (اثنان)</li>
+        <li>3 — selâse (ثلاثة)</li>
+        <li>4 — erbaa (أربعة)</li>
+        <li>5 — hamse (خمسة)</li>
+        <li>10 — aşara (عشرة)</li>
+        <li>20 — işrûn (عشرون)</li>
+        <li>50 — hamsûn (خمسون)</li>
+        <li>100 — mie (مائة)</li>
+      </ul>
+
+      <h3>🍽️ Yemek</h3>
+      <ul>
+        <li>Otel kahvaltısı genelde dahildir</li>
+        <li>Mescidin yakınında Türk restoranları var (Hidamat, Şehzade vs.)</li>
+        <li>Suudi yemeği: <strong>Kebse</strong> (pirinç pilavı + et), <strong>Mendi</strong>, <strong>Şavurma</strong></li>
+        <li>Su her zaman ücretsiz Mescid'lerde dağıtılır (Zemzem dahil)</li>
+        <li>Çocuk için tanıdık yemekleri yanına al (kuru meyve, kraker, bisküvi)</li>
+      </ul>
+
+      <h3>💡 Genel Tüyolar</h3>
+      <ul>
+        <li><strong>Erken kalk</strong>: Sabah namazı için 1 saat önce gel — yer bulmak için</li>
+        <li><strong>Kıbleyi öğren</strong>: Otel odanda kıble işaretli — telefon pusulası da çalışır</li>
+        <li><strong>Bagaj fazlalığı</strong>: Zemzem + hediyelik için 5-10 kg ek bagaj al</li>
+        <li><strong>Foto</strong>: Mescid içinde tavafta foto çekmek edebe aykırıdır — niyetli ol</li>
+        <li><strong>Otel anahtarı</strong>: Yan cebe + eşinin yanına da yedek</li>
+        <li><strong>Telefonun şarjı</strong>: Mescid uzun saat — powerbank al</li>
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- BÖLÜM 10: HATIRA DEFTERİ -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="bolum acilir" id="b-hatira">
+    <div class="bolum-baslik" onclick="bolumToggle('b-hatira')">🏆 Hatıra Defteri <span class="badge">Niyet · Şükür · Anılar</span></div>
+    <div class="bolum-icerik icerik">
+
+      <h3>💭 Duâ Listem (Kim için duâ edeceksin?)</h3>
+      <p>Mekke ve Medine'de duâlar makbuldür. Adlarını yaz, her ibadet vaktinde onlar için duâ et.</p>
+      <textarea class="hatira-input" id="dua-listesi" placeholder="Örnek:
+- Annem - sağlık ve uzun ömür
+- Babam - hayırla ahirete uğurlanma
+- Çocuğum - salih bir kul olması
+- Eşim - bereket ve sabır
+- Vefat eden yakınlar - mağfiret"></textarea>
+      <button class="aksiyon-btn bir" onclick="duaListesiKaydet()" style="margin-top:8px;">Kaydet</button>
+
+      <h3 style="margin-top:20px;">📝 Hatıra Notları</h3>
+      <p>Yolculukta yaşadıklarını, hissettiklerini, şükür anlarını buraya kaydet. Bunlar dönüşte sana güzel bir kitap olur.</p>
+      <textarea class="hatira-input" id="hatira-input" placeholder="Bugün ne yaşadın? Ne hissettin? Hangi duânı ettin?"></textarea>
+      <button class="aksiyon-btn bir" onclick="hatiraEkle()" style="margin-top:8px;">Hatıra Ekle</button>
+
+      <div class="hatira-liste" id="hatira-liste"></div>
+
+      <h3 style="margin-top:20px;">🎁 Hediyelik Listesi</h3>
+      <p>Türkiye'ye dönerken kime ne alacağına buradan not al:</p>
+      <textarea class="hatira-input" id="hediyelik-listesi" placeholder="Örnek:
+- Annem - Acve hurması, seccâde
+- Baba - tesbih, takke
+- Kayınvalide - misvak, gül kokulu sabun
+- Kardeş - Zemzem suyu"></textarea>
+      <button class="aksiyon-btn bir" onclick="hediyelikKaydet()" style="margin-top:8px;">Kaydet</button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- YEDEKLEME -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="yedek-bolum">
+    <h3 style="font-size:14px;font-weight:800;color:var(--orta);margin-bottom:8px;">💾 Yedek</h3>
+    <p style="font-size:12px;color:var(--soft);margin-bottom:10px;">Tüm verilerin telefonunda güvenle saklanır. Yedek dosyası indirip kaydedebilir, başka bir cihaza taşıyabilirsin.</p>
+    <div class="aksiyon-satir">
+      <button class="aksiyon-btn bir" onclick="yedekIndir()">📥 Yedek İndir</button>
+      <label class="aksiyon-btn" style="cursor:pointer; text-align:center;">📤 Yedek Yükle<input type="file" accept=".json" onchange="yedekYukle(event)" style="display:none;"></label>
+      <button class="aksiyon-btn kirmizi" onclick="tumunuSifirla()">🔄 Sıfırla</button>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:20px; padding:14px; font-size:11px; color:var(--soft);">
+    Lebbeyk · Manevi Yolculuk Rehberi · Allah kabul etsin
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-ikon" id="toast-ikon">✓</div>
+  <div id="toast-mesaj">—</div>
+</div>
+
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// LEBBEYK — JS Backend
+// ═══════════════════════════════════════════════════════════
+
+const KEYS = {
+  TAVAF: 'lb_tavaf_v1',
+  SAY: 'lb_say_v1',
+  SALAVAT: 'lb_salavat_v1',
+  MESCID: 'lb_mescid_v1',
+  UMRE_SAYI: 'lb_umre_sayi_v1',
+  RAVZA_SAYI: 'lb_ravza_sayi_v1',
+  CHECKLIST: 'lb_cl_v1',
+  CUZ: 'lb_cuz_v1',
+  HATIRA: 'lb_hatira_v1',
+  DUA_LISTE: 'lb_dua_v1',
+  HEDIYELIK: 'lb_hedi_v1',
+  COCUK_ROZET: 'lb_crozet_v1',
+  ROZET: 'lb_rozet_v1',
+  GUN_TAMAM: 'lb_gun_v1'
+};
+
+// ── Veri yükle ──
+let tavafSayisi = parseInt(localStorage.getItem(KEYS.TAVAF) || '0');
+let saySayisi = parseInt(localStorage.getItem(KEYS.SAY) || '0');
+let salavatSayisi = parseInt(localStorage.getItem(KEYS.SALAVAT) || '0');
+let umreSayisi = parseInt(localStorage.getItem(KEYS.UMRE_SAYI) || '0');
+let mescidKayit = JSON.parse(localStorage.getItem(KEYS.MESCID) || '{"haram":0,"nebevi":0,"ravza":0}');
+let checklist = JSON.parse(localStorage.getItem(KEYS.CHECKLIST) || '{}');
+let cuzKayit = JSON.parse(localStorage.getItem(KEYS.CUZ) || '[]');
+let hatiraKayit = JSON.parse(localStorage.getItem(KEYS.HATIRA) || '[]');
+let cocukRozetKayit = JSON.parse(localStorage.getItem(KEYS.COCUK_ROZET) || '[]');
+let kazanilanRozetler = JSON.parse(localStorage.getItem(KEYS.ROZET) || '[]');
+let gunTamamlananlar = JSON.parse(localStorage.getItem(KEYS.GUN_TAMAM) || '[]');
+
+// ── Yardımcılar ──
+function bugunTarih() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function tarihYazi(d) {
+  const a = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const g = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  return d.getDate() + ' ' + a[d.getMonth()] + ' ' + d.getFullYear() + ', ' + g[d.getDay()];
+}
+
+function kaydet() {
+  localStorage.setItem(KEYS.TAVAF, tavafSayisi);
+  localStorage.setItem(KEYS.SAY, saySayisi);
+  localStorage.setItem(KEYS.SALAVAT, salavatSayisi);
+  localStorage.setItem(KEYS.UMRE_SAYI, umreSayisi);
+  localStorage.setItem(KEYS.MESCID, JSON.stringify(mescidKayit));
+  localStorage.setItem(KEYS.CHECKLIST, JSON.stringify(checklist));
+  localStorage.setItem(KEYS.CUZ, JSON.stringify(cuzKayit));
+  localStorage.setItem(KEYS.HATIRA, JSON.stringify(hatiraKayit));
+  localStorage.setItem(KEYS.COCUK_ROZET, JSON.stringify(cocukRozetKayit));
+  localStorage.setItem(KEYS.ROZET, JSON.stringify(kazanilanRozetler));
+  localStorage.setItem(KEYS.GUN_TAMAM, JSON.stringify(gunTamamlananlar));
+}
+
+function toast(ikon, mesaj, sinif) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-ikon').textContent = ikon;
+  document.getElementById('toast-mesaj').textContent = mesaj;
+  t.className = 'toast goster' + (sinif ? ' ' + sinif : '');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => t.classList.remove('goster'), 2500);
+}
+
+// ── Banner tarih + Hicri ──
+function bannerGuncelle() {
+  const d = new Date();
+  document.getElementById('banner-tarih').textContent = tarihYazi(d);
+  // Hicri için API çağrısı (opsiyonel, internet gerekir)
+  fetch('https://api.aladhan.com/v1/gToH?date=' + d.getDate() + '-' + (d.getMonth()+1) + '-' + d.getFullYear())
+    .then(r => r.json())
+    .then(data => {
+      if (data.data && data.data.hijri) {
+        const h = data.data.hijri;
+        const aylar = ['Muharrem','Safer','Rebîülevvel','Rebîülâhir','Cemâziyelevvel','Cemâziyelâhir','Recep','Şâban','Ramazan','Şevval','Zilkâde','Zilhicce'];
+        const ay = aylar[parseInt(h.month.number)-1] || h.month.en;
+        document.getElementById('banner-hicri').textContent = h.day + ' ' + ay + ' ' + h.year;
+      }
+    })
+    .catch(() => { document.getElementById('banner-hicri').textContent = ''; });
+}
+
+// ── Bölüm toggle ──
+function bolumToggle(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('acik');
+}
+
+function duaBlokToggle(baslik) {
+  baslik.parentElement.classList.toggle('acik');
+}
+
+// ── Checklist ──
+function checklistInit() {
+  document.querySelectorAll('.cl-item').forEach(item => {
+    const id = item.dataset.cl;
+    if (!id) return;
+    if (checklist[id]) item.classList.add('checked');
+    item.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      checklist[id] = item.classList.contains('checked');
+      kaydet();
+    });
+  });
+}
+
+// ── Tavaf Sayacı ──
+function tavafGuncelle() {
+  document.getElementById('tavaf-rakam').textContent = tavafSayisi;
+  const noktalar = document.getElementById('tavaf-noktalar');
+  noktalar.innerHTML = '';
+  for (let i = 1; i <= 7; i++) {
+    const d = document.createElement('div');
+    d.className = 'sayac-nokta' + (i <= tavafSayisi ? ' tamam' : '');
+    d.textContent = i;
+    noktalar.appendChild(d);
+  }
+  const altEl = document.getElementById('tavaf-alt');
+  const tamamEl = document.getElementById('tavaf-tamam');
+  if (tavafSayisi >= 7) {
+    altEl.textContent = 'Tamamlandı! Şimdi tavaf namazı';
+    tamamEl.style.display = 'block';
+  } else {
+    altEl.textContent = (7 - tavafSayisi) + ' şavt kaldı';
+    tamamEl.style.display = 'none';
+  }
+  document.getElementById('il-tavaf').textContent = umreSayisi > 0 ? umreSayisi : (tavafSayisi >= 7 ? 1 : 0);
+}
+
+function tavafDegistir(m) {
+  tavafSayisi = Math.max(0, Math.min(7, tavafSayisi + m));
+  kaydet();
+  tavafGuncelle();
+  if (m > 0) {
+    toast('🕋', 'Şavt ' + tavafSayisi + ' / 7', 'basari');
+    if (tavafSayisi === 7) {
+      setTimeout(() => toast('🎉', 'Tavaf tamamlandı! Makâm-ı İbrâhîm arkasında 2 rekat', 'basari'), 800);
+      rozetVer('ilk-tavaf');
+    }
+  }
+}
+
+function tavafSifirla() {
+  if (!confirm('Tavaf sayacı sıfırlanacak. Yeni tavafa mı başlıyorsun?')) return;
+  tavafSayisi = 0;
+  kaydet();
+  tavafGuncelle();
+  toast('🔄', 'Tavaf sayacı sıfırlandı');
+}
+
+// ── Sa'y Sayacı ──
+function sayGuncelle() {
+  document.getElementById('say-rakam').textContent = saySayisi;
+  const noktalar = document.getElementById('say-noktalar');
+  noktalar.innerHTML = '';
+  for (let i = 1; i <= 7; i++) {
+    const d = document.createElement('div');
+    d.className = 'sayac-nokta' + (i <= saySayisi ? ' tamam' : '');
+    d.textContent = i;
+    noktalar.appendChild(d);
+  }
+  const altEl = document.getElementById('say-alt');
+  const tamamEl = document.getElementById('say-tamam');
+  if (saySayisi >= 7) {
+    altEl.textContent = 'Tamamlandı — Halk/Taksir zamanı';
+    tamamEl.style.display = 'block';
+  } else {
+    const yer = (saySayisi % 2 === 0) ? 'Safa\'dan Merve\'ye' : 'Merve\'den Safa\'ya';
+    altEl.textContent = (7 - saySayisi) + ' şavt kaldı · Sırada: ' + yer;
+    tamamEl.style.display = 'none';
+  }
+  document.getElementById('il-say').textContent = umreSayisi > 0 ? umreSayisi : (saySayisi >= 7 ? 1 : 0);
+}
+
+function sayDegistir(m) {
+  saySayisi = Math.max(0, Math.min(7, saySayisi + m));
+  kaydet();
+  sayGuncelle();
+  if (m > 0) {
+    toast('🚶', 'Şavt ' + saySayisi + ' / 7', 'basari');
+    if (saySayisi === 7) {
+      setTimeout(() => toast('🎉', 'Sa\'y tamamlandı! Halk/Taksir zamanı', 'basari'), 800);
+      rozetVer('ilk-say');
+    }
+  }
+}
+
+function saySifirla() {
+  if (!confirm('Sa\'y sayacı sıfırlanacak. Yeni sa\'y\'a mı başlıyorsun?')) return;
+  saySayisi = 0;
+  kaydet();
+  sayGuncelle();
+  toast('🔄', 'Sa\'y sayacı sıfırlandı');
+}
+
+// ── Salavat ──
+function salavatGuncelle() {
+  document.getElementById('salavat-rakam').textContent = salavatSayisi.toLocaleString('tr-TR');
+  document.getElementById('salavat-alt').textContent = salavatSayisi >= 1000
+    ? '🏆 Bin salavat aştın, mâşaallah'
+    : (salavatSayisi >= 100 ? salavatSayisi + ' salavat — devam et' : 'Medine\'de bol bol');
+}
+
+function salavatDegistir(m) {
+  salavatSayisi = Math.max(0, salavatSayisi + m);
+  kaydet();
+  salavatGuncelle();
+  if (m > 0) toast('🤲', '+' + m + ' salavat', 'basari');
+  if (salavatSayisi >= 1000 && !kazanilanRozetler.includes('bin-salavat')) {
+    rozetVer('bin-salavat');
+  }
+}
+
+// ── Mescid kayıt ──
+function mescidEkle(yer) {
+  mescidKayit[yer] = (mescidKayit[yer] || 0) + 1;
+  kaydet();
+  mescidGuncelle();
+  const adlar = {haram:'Mescid-i Haram', nebevi:'Mescid-i Nebevî', ravza:'Ravza'};
+  toast('🕌', adlar[yer] + ' +1 vakit', 'basari');
+  if (yer === 'ravza') {
+    if (mescidKayit.ravza === 1) rozetVer('ilk-ravza');
+    document.getElementById('il-ravza').textContent = mescidKayit.ravza;
+  }
+}
+
+function mescidGuncelle() {
+  document.getElementById('m-haram').textContent = mescidKayit.haram || 0;
+  document.getElementById('m-nebevi').textContent = mescidKayit.nebevi || 0;
+  document.getElementById('m-ravza').textContent = mescidKayit.ravza || 0;
+  document.getElementById('m-toplam').textContent = (mescidKayit.haram||0) + (mescidKayit.nebevi||0) + (mescidKayit.ravza||0);
+  document.getElementById('il-ravza').textContent = mescidKayit.ravza || 0;
+}
+
+// ── Cüz takibi ──
+function cuzListeCizdir() {
+  const liste = document.getElementById('cuz-liste');
+  if (!liste) return;
+  liste.innerHTML = '';
+  for (let i = 1; i <= 30; i++) {
+    const okundu = cuzKayit.includes(i);
+    const item = document.createElement('div');
+    item.className = 'cl-item' + (okundu ? ' checked' : '');
+    item.innerHTML = '<div class="cl-box"></div><div class="cl-metin">' + i + '. Cüz</div>';
+    item.onclick = () => {
+      if (cuzKayit.includes(i)) cuzKayit = cuzKayit.filter(x => x !== i);
+      else cuzKayit.push(i);
+      kaydet();
+      cuzListeCizdir();
+      if (cuzKayit.length === 30) {
+        toast('🏆', 'Hatim tamam! Mâşaallah', 'basari');
+        rozetVer('hatim');
+      }
+    };
+    liste.appendChild(item);
+  }
+}
+
+function cuzSifirla() {
+  if (!confirm('Tüm cüz kayıtları sıfırlanacak. Emin misin?')) return;
+  cuzKayit = [];
+  kaydet();
+  cuzListeCizdir();
+  toast('🔄', 'Hatim sıfırlandı');
+}
+
+// ── Umre tamamlama ──
+function umreTamamlandi() {
+  umreSayisi++;
+  kaydet();
+  document.getElementById('il-umre').textContent = umreSayisi;
+  ilerlemeGuncelle();
+  toast('🎉', umreSayisi + '. Umre tamamlandı! Allah kabul etsin', 'basari');
+  if (umreSayisi === 1) rozetVer('ilk-umre');
+  if (umreSayisi === 2) rozetVer('ikinci-umre');
+}
+
+// ── Gün tamamlama ──
+function gunTamamla(id) {
+  if (gunTamamlananlar.includes(id)) {
+    // Geri al
+    gunTamamlananlar = gunTamamlananlar.filter(x => x !== id);
+    document.querySelector('[data-cl="'+id+'"]').classList.remove('tamamlandi');
+    document.getElementById('btn-'+id).textContent = 'Tamamlandı işaretle';
+  } else {
+    gunTamamlananlar.push(id);
+    const kart = document.querySelector('[data-cl="'+id+'"]');
+    if (kart) kart.classList.add('tamamlandi');
+    document.getElementById('btn-'+id).textContent = '✓ Bu gün tamamlandı';
+    toast('✓', 'Gün tamamlandı', 'basari');
+  }
+  kaydet();
+  ilerlemeGuncelle();
+}
+
+function gunlerInit() {
+  gunTamamlananlar.forEach(id => {
+    const kart = document.querySelector('[data-cl="'+id+'"]');
+    if (kart) kart.classList.add('tamamlandi');
+    const btn = document.getElementById('btn-'+id);
+    if (btn) btn.textContent = '✓ Bu gün tamamlandı';
+  });
+}
+
+// ── İlerleme genel ──
+function ilerlemeGuncelle() {
+  // Toplam ilerleme: 10 gün + umre + tavaf + sa'y + ravza
+  const toplamHedef = 10 + 2 + 1 + 1 + 1; // gün(10) + umre(2) + tavaf + sa'y + ravza
+  let mevcut = gunTamamlananlar.length;
+  mevcut += umreSayisi;
+  if (tavafSayisi >= 7 || umreSayisi >= 1) mevcut += 1;
+  if (saySayisi >= 7 || umreSayisi >= 1) mevcut += 1;
+  if (mescidKayit.ravza >= 1) mevcut += 1;
+  const yuzde = Math.min(100, (mevcut / toplamHedef) * 100);
+  document.getElementById('il-progress').style.width = yuzde + '%';
+}
+
+// ── Rozetler ──
+const ROZETLER_BILGI = {
+  'ilk-tavaf':    { ikon:'🕋', ad:'İlk Tavaf' },
+  'ilk-say':      { ikon:'🚶', ad:'İlk Sa\'y' },
+  'ilk-umre':     { ikon:'🎉', ad:'İlk Umre' },
+  'ikinci-umre':  { ikon:'⭐', ad:'2. Umre' },
+  'ilk-ravza':    { ikon:'🌷', ad:'Ravza\'da Selâm' },
+  'bin-salavat':  { ikon:'🤲', ad:'1000 Salavât' },
+  'hatim':        { ikon:'📖', ad:'Hatim' },
+  'hira':         { ikon:'⛰️', ad:'Hira Mağarası' },
+  'kuba':         { ikon:'🕌', ad:'Kuba Mescidi' },
+  'uhud':         { ikon:'🪦', ad:'Uhud Şehitliği' }
+};
+
+function rozetVer(id) {
+  if (kazanilanRozetler.includes(id)) return;
+  kazanilanRozetler.push(id);
+  kaydet();
+  rozetleriCizdir();
+  const r = ROZETLER_BILGI[id];
+  if (r) {
+    setTimeout(() => toast(r.ikon, '🏆 Rozet kazandın: ' + r.ad, 'basari'), 1000);
+  }
+}
+
+function rozetleriCizdir() {
+  const grid = document.getElementById('rozet-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  Object.keys(ROZETLER_BILGI).forEach(id => {
+    const r = ROZETLER_BILGI[id];
+    const kazanildi = kazanilanRozetler.includes(id);
+    const div = document.createElement('div');
+    div.style.cssText = 'background:' + (kazanildi ? 'var(--altin-bg)' : 'var(--bej)') +
+      '; border:1px solid ' + (kazanildi ? 'var(--vurgu)' : 'var(--border)') +
+      '; border-radius:10px; padding:10px; text-align:center; cursor:pointer;' +
+      (kazanildi ? '' : 'opacity:0.45;');
+    div.innerHTML = '<div style="font-size:24px;">' + r.ikon + '</div>' +
+      '<div style="font-size:10px;font-weight:700;color:var(--koyu);margin-top:4px;">' + r.ad + '</div>' +
+      '<div style="font-size:9px;color:var(--soft);margin-top:2px;">' + (kazanildi ? '✓ Kazanıldı' : 'Henüz değil') + '</div>';
+    div.onclick = () => {
+      // Manuel ekleme/kaldırma
+      if (kazanildi) {
+        if (confirm(r.ad + ' rozetini kaldırmak ister misin?')) {
+          kazanilanRozetler = kazanilanRozetler.filter(x => x !== id);
+          kaydet();
+          rozetleriCizdir();
+        }
+      } else {
+        rozetVer(id);
+      }
+    };
+    grid.appendChild(div);
+  });
+}
+
+// ── Çocuk Rozetleri ──
+const COCUK_ROZETLERI = [
+  { id:'kabe-goz', ikon:'👁️', ad:'Kâbe\'yi Gördüm' },
+  { id:'tavaf-bir', ikon:'🕋', ad:'Tavafa Katıldım' },
+  { id:'hacer-selam', ikon:'⚫', ad:'Hacer-i Esved\'i Selâmladım' },
+  { id:'zemzem', ikon:'💧', ad:'Zemzem İçtim' },
+  { id:'safa-merve', ikon:'🚶', ad:'Safa-Merve Arası Yürüdüm' },
+  { id:'ravza', ikon:'🌷', ad:'Ravza\'ya Girdim' },
+  { id:'salli', ikon:'🤲', ad:'Salavât Söyledim' },
+  { id:'bismillah', ikon:'🌟', ad:'Bismillah Ezberledim' },
+  { id:'hurma', ikon:'🌴', ad:'Acve Hurması Yedim' },
+  { id:'cocuk-uhud', ikon:'⛰️', ad:'Uhud\'a Gittim' }
+];
+
+function cocukRozetleriCizdir() {
+  const grid = document.getElementById('cocuk-rozet-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  COCUK_ROZETLERI.forEach(r => {
+    const kazanildi = cocukRozetKayit.includes(r.id);
+    const div = document.createElement('div');
+    div.className = 'cocuk-rozet' + (kazanildi ? ' kazanildi' : '');
+    div.innerHTML = '<div class="cocuk-rozet-ikon">' + r.ikon + '</div><div class="cocuk-rozet-ad">' + r.ad + '</div>';
+    div.onclick = () => {
+      if (kazanildi) {
+        if (confirm(r.ad + ' rozetini kaldırmak ister misin?')) {
+          cocukRozetKayit = cocukRozetKayit.filter(x => x !== r.id);
+          kaydet();
+          cocukRozetleriCizdir();
+        }
+      } else {
+        cocukRozetKayit.push(r.id);
+        kaydet();
+        cocukRozetleriCizdir();
+        toast(r.ikon, '🎉 Çocuğun rozeti: ' + r.ad, 'basari');
+      }
+    };
+    grid.appendChild(div);
+  });
+}
+
+// ── Hatıra ──
+function hatiraEkle() {
+  const inp = document.getElementById('hatira-input');
+  const metin = inp.value.trim();
+  if (!metin) { toast('⚠️', 'Önce bir şeyler yaz'); return; }
+  hatiraKayit.push({
+    tarih: new Date().toISOString(),
+    metin: metin
+  });
+  inp.value = '';
+  kaydet();
+  hatiraListeCizdir();
+  toast('💭', 'Hatıra kaydedildi', 'basari');
+}
+
+function hatiraSil(idx) {
+  if (!confirm('Bu hatıra silinecek. Emin misin?')) return;
+  hatiraKayit.splice(idx, 1);
+  kaydet();
+  hatiraListeCizdir();
+}
+
+function hatiraListeCizdir() {
+  const liste = document.getElementById('hatira-liste');
+  if (!liste) return;
+  liste.innerHTML = '';
+  hatiraKayit.slice().reverse().forEach((h, i) => {
+    const realIdx = hatiraKayit.length - 1 - i;
+    const d = new Date(h.tarih);
+    const kart = document.createElement('div');
+    kart.className = 'hatira-kart';
+    kart.innerHTML =
+      '<button class="hatira-sil" onclick="hatiraSil(' + realIdx + ')">✕</button>' +
+      '<div class="hatira-tarih">' + tarihYazi(d) + ' · ' + d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + '</div>' +
+      '<div class="hatira-metin">' + h.metin.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>';
+    liste.appendChild(kart);
+  });
+}
+
+function duaListesiKaydet() {
+  const m = document.getElementById('dua-listesi').value;
+  localStorage.setItem(KEYS.DUA_LISTE, m);
+  toast('💾', 'Duâ listen kaydedildi', 'basari');
+}
+
+function hediyelikKaydet() {
+  const m = document.getElementById('hediyelik-listesi').value;
+  localStorage.setItem(KEYS.HEDIYELIK, m);
+  toast('💾', 'Hediyelik listen kaydedildi', 'basari');
+}
+
+// ── Yedek ──
+function yedekIndir() {
+  const veri = {
+    olusturma: new Date().toISOString(),
+    versiyon: 'lebbeyk_v1',
+    tavafSayisi, saySayisi, salavatSayisi, umreSayisi,
+    mescidKayit, checklist, cuzKayit, hatiraKayit,
+    cocukRozetKayit, kazanilanRozetler, gunTamamlananlar,
+    duaListesi: localStorage.getItem(KEYS.DUA_LISTE) || '',
+    hediyelikListesi: localStorage.getItem(KEYS.HEDIYELIK) || ''
+  };
+  const blob = new Blob([JSON.stringify(veri, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'lebbeyk_yedek_' + bugunTarih() + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('📥', 'Yedek indirildi', 'basari');
+}
+
+function yedekYukle(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const v = JSON.parse(e.target.result);
+      if (!confirm('Mevcut veriler üzerine yazılacak. Devam edilsin mi?')) {
+        event.target.value = '';
+        return;
+      }
+      if (typeof v.tavafSayisi === 'number') tavafSayisi = v.tavafSayisi;
+      if (typeof v.saySayisi === 'number') saySayisi = v.saySayisi;
+      if (typeof v.salavatSayisi === 'number') salavatSayisi = v.salavatSayisi;
+      if (typeof v.umreSayisi === 'number') umreSayisi = v.umreSayisi;
+      if (v.mescidKayit) mescidKayit = v.mescidKayit;
+      if (v.checklist) checklist = v.checklist;
+      if (Array.isArray(v.cuzKayit)) cuzKayit = v.cuzKayit;
+      if (Array.isArray(v.hatiraKayit)) hatiraKayit = v.hatiraKayit;
+      if (Array.isArray(v.cocukRozetKayit)) cocukRozetKayit = v.cocukRozetKayit;
+      if (Array.isArray(v.kazanilanRozetler)) kazanilanRozetler = v.kazanilanRozetler;
+      if (Array.isArray(v.gunTamamlananlar)) gunTamamlananlar = v.gunTamamlananlar;
+      if (v.duaListesi) localStorage.setItem(KEYS.DUA_LISTE, v.duaListesi);
+      if (v.hediyelikListesi) localStorage.setItem(KEYS.HEDIYELIK, v.hediyelikListesi);
+      kaydet();
+      herseyGuncelle();
+      toast('📤', 'Yedek yüklendi', 'basari');
+    } catch (err) {
+      toast('⚠️', 'Yedek okunamadı: ' + err.message, 'hata');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function tumunuSifirla() {
+  if (!confirm('TÜM verilerin silinecek (sayaçlar, checklist, hatıralar). Emin misin?')) return;
+  if (!confirm('Son uyarı. Geri alınamaz!')) return;
+  Object.values(KEYS).forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+
+// ── Genel güncelleme ──
+function herseyGuncelle() {
+  tavafGuncelle();
+  sayGuncelle();
+  salavatGuncelle();
+  mescidGuncelle();
+  cuzListeCizdir();
+  rozetleriCizdir();
+  cocukRozetleriCizdir();
+  hatiraListeCizdir();
+  gunlerInit();
+  document.getElementById('il-umre').textContent = umreSayisi;
+  ilerlemeGuncelle();
+  // Kaydedilen metinleri yükle
+  const dl = localStorage.getItem(KEYS.DUA_LISTE);
+  if (dl) document.getElementById('dua-listesi').value = dl;
+  const hl = localStorage.getItem(KEYS.HEDIYELIK);
+  if (hl) document.getElementById('hediyelik-listesi').value = hl;
+}
+
+// ── BAŞLAT ──
+bannerGuncelle();
+checklistInit();
+herseyGuncelle();
+// ═══════════════════════════════════════════════════════════
+// NAMAZ VAKİTLERİ (Mekke, Medine, Türkiye şehirleri)
+// ═══════════════════════════════════════════════════════════
+const NV_SEHIR_KEY = 'lb_nv_sehir_v1';
+const NV_METHOD_KEY = 'lb_nv_method_v1';
+const NV_ULKE_KEY = 'lb_nv_ulke_v1';
+
+let nvSehir = localStorage.getItem(NV_SEHIR_KEY) || 'Mecca';
+let nvUlke = localStorage.getItem(NV_ULKE_KEY) || 'Saudi Arabia';
+let nvMethod = parseInt(localStorage.getItem(NV_METHOD_KEY) || '4');
+let nvVakitler = null;
+let nvHicri = null;
+let nvGuncelGun = null;
+
+const VAKIT_BILGI = {
+  Fajr:    { ad:'İmsak',  ikon:'🌅', sira:0 },
+  Sunrise: { ad:'Güneş',  ikon:'☀️', sira:1, sadece_bilgi:true },
+  Dhuhr:   { ad:'Öğle',   ikon:'🌞', sira:2 },
+  Asr:     { ad:'İkindi', ikon:'🌇', sira:3 },
+  Maghrib: { ad:'Akşam',  ikon:'🌆', sira:4 },
+  Isha:    { ad:'Yatsı',  ikon:'🌙', sira:5 }
+};
+
+// Şehir adlarını Türkçe göster
+const SEHIR_TR = {
+  'Mecca':'Mekke','Medina':'Medine','Jeddah':'Cidde',
+  'Istanbul':'İstanbul','Ankara':'Ankara','Izmir':'İzmir',
+  'Bursa':'Bursa','Antalya':'Antalya','Konya':'Konya'
+};
+
+async function nvYukle() {
+  document.getElementById('nv-yukleniyor').style.display = 'block';
+  document.getElementById('nv-icerik').style.display = 'none';
+  try {
+    const url = 'https://api.aladhan.com/v1/timingsByCity?city=' + encodeURIComponent(nvSehir) +
+                '&country=' + encodeURIComponent(nvUlke) + '&method=' + nvMethod;
+    const r = await fetch(url);
+    const data = await r.json();
+    if (data.code !== 200 || !data.data) throw new Error('Vakit alınamadı');
+    nvVakitler = data.data.timings;
+    nvHicri = data.data.date.hijri;
+    nvGuncelGun = new Date().toDateString();
+    nvGoster();
+    nvGeriSayim();
+  } catch (e) {
+    console.error('NV hata:', e);
+    document.getElementById('nv-yukleniyor').innerHTML = '⚠️ Vakit bilgisi yüklenemedi.<br><small>İnternet bağlantını kontrol et veya farklı şehir dene.</small>';
+  }
+}
+
+function nvDakikaToSaat(dk) {
+  const s = Math.floor(dk / 60) % 24;
+  const d = dk % 60;
+  return String(s).padStart(2,'0') + ':' + String(d).padStart(2,'0');
+}
+
+function nvSaatToDakika(s) {
+  const t = s.split(' ')[0].split(':');
+  return parseInt(t[0]) * 60 + parseInt(t[1]);
+}
+
+function nvGoster() {
+  if (!nvVakitler) return;
+  document.getElementById('nv-yukleniyor').style.display = 'none';
+  document.getElementById('nv-icerik').style.display = 'block';
+
+  // Şehir adı (Türkçe)
+  document.getElementById('nv-sehir-ad').textContent = SEHIR_TR[nvSehir] || nvSehir;
+
+  // Tarih
+  const d = new Date();
+  document.getElementById('nv-tarih-tr').textContent = tarihYazi(d);
+  if (nvHicri) {
+    const aylar = ['Muharrem','Safer','Rebîülevvel','Rebîülâhir','Cemâziyelevvel','Cemâziyelâhir','Recep','Şâban','Ramazan','Şevval','Zilkâde','Zilhicce'];
+    const ay = aylar[parseInt(nvHicri.month.number) - 1] || nvHicri.month.en;
+    document.getElementById('nv-tarih-hicri').textContent = nvHicri.day + ' ' + ay + ' ' + nvHicri.year;
+  }
+
+  // Vakit grid çiz (5 ana vakit + Güneş ayrı bilgi)
+  const grid = document.getElementById('nv-vakit-grid');
+  grid.innerHTML = '';
+  const simdi = d.getHours() * 60 + d.getMinutes();
+  const vakitler = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  vakitler.forEach((vk, i) => {
+    const b = VAKIT_BILGI[vk];
+    const saatDk = nvSaatToDakika(nvVakitler[vk]);
+    const sonraki = i < 4 ? nvSaatToDakika(nvVakitler[vakitler[i+1]]) : 24*60;
+    let durum = '';
+    if (simdi >= saatDk && simdi < sonraki) durum = 'aktif';
+    else if (simdi > sonraki) durum = 'gecti';
+    const div = document.createElement('div');
+    div.className = 'nv-vakit ' + durum;
+    div.innerHTML =
+      '<div class="nv-vakit-ikon">' + b.ikon + '</div>' +
+      '<div class="nv-vakit-ad">' + b.ad + '</div>' +
+      '<div class="nv-vakit-saat">' + nvDakikaToSaat(saatDk) + '</div>';
+    grid.appendChild(div);
+  });
+}
+
+function nvGeriSayim() {
+  if (!nvVakitler) return;
+  // Gün değişti mi?
+  if (nvGuncelGun !== new Date().toDateString()) {
+    nvYukle();
+    return;
+  }
+  const d = new Date();
+  const simdi = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  const sira = ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+  let sonraki = null;
+  let sonrakiAd = null;
+  let aktif = null;
+  for (let i = 0; i < sira.length; i++) {
+    const vk = sira[i];
+    const t = nvSaatToDakika(nvVakitler[vk]);
+    if (simdi < t) {
+      sonraki = t;
+      sonrakiAd = vk;
+      break;
+    }
+    aktif = vk;
+  }
+  // Eğer hiçbir vakit kalmadıysa (yatsı sonrası), yarının imsakine
+  if (!sonraki) {
+    sonraki = nvSaatToDakika(nvVakitler['Fajr']) + 24*60;
+    sonrakiAd = 'Fajr';
+  }
+  const kalan = sonraki - simdi;
+  const saat = Math.floor(kalan / 60);
+  const dk = Math.floor(kalan % 60);
+  const sn = Math.floor((kalan * 60) % 60);
+  document.getElementById('nv-geri-sayim').textContent =
+    String(saat).padStart(2,'0') + ':' + String(dk).padStart(2,'0') + ':' + String(sn).padStart(2,'0');
+  const sonB = VAKIT_BILGI[sonrakiAd] || { ad:sonrakiAd, ikon:'⏰' };
+  document.getElementById('nv-aktif-ad').textContent = sonB.ikon + ' ' + sonB.ad;
+  document.getElementById('nv-aktif-etiket').textContent = sonrakiAd === 'Sunrise' ? 'Güneş Doğuşu' : 'Sıradaki Vakit';
+  document.getElementById('nv-sonraki').textContent = 'Saat ' + nvDakikaToSaat(sonraki % (24*60)) + '\'a';
+  // Aktif vakit göstermesi için saat 1 dakika güncelle
+  if (Math.floor(kalan) % 60 === 59) nvGoster();
+}
+
+function nvSehirModalAc() {
+  // Aktif şehri işaretle
+  document.querySelectorAll('.nv-sehir-secenek').forEach(b => {
+    b.classList.remove('aktif');
+    if (b.textContent.includes(SEHIR_TR[nvSehir] || nvSehir)) b.classList.add('aktif');
+  });
+  document.getElementById('nv-sehir-modal').classList.add('acik');
+}
+
+function nvSehirModalKapat() {
+  document.getElementById('nv-sehir-modal').classList.remove('acik');
+}
+
+function nvSehirSec(sehir, ulke, method) {
+  nvSehir = sehir;
+  nvUlke = ulke;
+  nvMethod = method;
+  localStorage.setItem(NV_SEHIR_KEY, sehir);
+  localStorage.setItem(NV_ULKE_KEY, ulke);
+  localStorage.setItem(NV_METHOD_KEY, method.toString());
+  nvSehirModalKapat();
+  toast('📍', (SEHIR_TR[sehir] || sehir) + ' seçildi', 'basari');
+  nvYukle();
+}
+
+function nvOzelSehir() {
+  const inp = document.getElementById('nv-ozel-input');
+  const sehir = inp.value.trim();
+  if (!sehir) { toast('⚠️', 'Şehir adı yaz'); return; }
+  // Türkiye varsayalım — kullanıcı kendi şehrini yazıyorsa muhtemelen Türkiye'de
+  nvSehirSec(sehir, 'Turkey', 13);
+  inp.value = '';
+}
+
+// Hızlı navigasyon
+function bolumAcVeKaydir(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!el.classList.contains('acik')) el.classList.add('acik');
+  setTimeout(() => {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+// Başlat
+nvYukle();
+setInterval(nvGeriSayim, 1000);
+setInterval(() => { if (nvVakitler) nvGoster(); }, 60000);
+
+
+
+// Banner saati her dakika güncelle
+setInterval(bannerGuncelle, 60000);
+
+</script>
+</body>
+</html>
